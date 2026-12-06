@@ -1,0 +1,757 @@
+% !TeX program = pdflatex
+\documentclass[10pt]{amsproc}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=0.95in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={A positive density of non-Wall-Sun-Sun primes},
+  pdfsubject={Infinitely many non-Wall-Sun-Sun (non-Fibonacci-Wieferich) primes: p squared does not divide the Fibonacci number F(p-1)},
+  pdfkeywords={Wall-Sun-Sun primes, Fibonacci-Wieferich primes, Fibonacci quotient, non-Wieferich primes, Williams congruence, interval harmonic sums, finite multiple zeta values, Matsusaka determinant method, 11B39, 11A07}
+}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+\allowdisplaybreaks[2]
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\normint}{\mathcal I}
+
+\begin{document}
+
+\title[A positive density of non-Wall--Sun--Sun primes]
+  {A positive density of non-Wall--Sun--Sun primes}
+\subjclass[2020]{Primary 11B39, 11A07. Secondary 11N13}
+\keywords{Wall--Sun--Sun primes, Fibonacci--Wieferich primes, Fibonacci
+quotient, non-Wieferich primes, Williams congruence, interval harmonic sums,
+finite multiple zeta values, Matsusaka determinant method}
+
+\begin{abstract}
+We prove that a positive lower density of primes \(p\equiv\pm1\pmod5\)
+satisfy \(p^2\nmid F_{p-1}\), where \(F_n\) is the \(n\)-th Fibonacci
+number. In particular, there are infinitely many non-Wall--Sun--Sun primes,
+and infinitely many primes \(p\equiv\pm1\pmod5\) for which
+\(\sum_{k=1}^{p-1}\varphi^k/k\not\equiv0\pmod p\), where
+\(\varphi=(1+\sqrt5)/2\). The proof constructs symmetric \(3m\times3m\)
+rational moment matrices from generating series of harmonic partial sums,
+establishes their nonvanishing modulo any Wall--Sun--Sun prime
+\(p=15m\pm1\) via a finite-difference zero lemma, and compares an analytic
+upper bound with \(p\)-adic rank bounds via the product formula.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let \(F_0=0\), \(F_1=1\), and \(F_{n+2}=F_{n+1}+F_n\) be the Fibonacci
+sequence, and set \(\varphi=(1+\sqrt5)/2\). For every prime \(p>5\), put
+\(\epsilon_p=(5/p)\); it is classical that \(p\mid F_{p-\epsilon_p}\),
+and \(p\) is called a \emph{Wall--Sun--Sun prime} if
+\(p^2\mid F_{p-\epsilon_p}\). We prove the following result for the split
+primes \(p\equiv\pm1\pmod5\).
+
+\begin{theorem}\label{thm:main}
+For all sufficiently large \(x\),
+\[
+ \#\{p\le x : p\equiv\pm1\pmod5 \text{ and } p^2\nmid F_{p-1}\}
+ \ge \frac{1}{1000}\,\frac{x}{\log x}.
+\]
+In particular, there are infinitely many non-Wall--Sun--Sun primes, and
+infinitely many primes \(p\equiv\pm1\pmod5\) for which
+\(\sum_{k=1}^{p-1}\varphi^k/k\not\equiv0\pmod p\).
+\end{theorem}
+
+For any split prime \(p\equiv\pm1\pmod5\), both roots \(\varphi\) and
+\(\psi=1-\varphi\) of \(X^2-X-1\) lie in \(\F_p\); as shown in
+Section~\ref{sec:fibonacci}, the sum \(\sum_{k=1}^{p-1}\varphi^k/k\) takes
+the same value in \(\F_p\) for both roots and vanishes precisely when
+\(p^2\mid F_{p-1}\).
+
+Our proof uses the determinant method introduced by Matsusaka
+\cite{Matsusaka} for finite multiple zeta values. Bachmann \cite{Bachmann}
+applied Matsusaka's method to level-\(4\) and level-\(6\) interval harmonic
+sums to prove that there are infinitely many non-Wolstenholme primes and
+infinitely many base-\(2\) non-Wieferich primes; see also Tuma \cite{Tuma}
+for quantitative lower density bounds obtained by this method. In Seki's
+framework \cite{Seki2024}, such interval harmonic sums are finite multiple
+zeta values of level~\(N\), and by Williams's congruence \cite{Williams}
+the Fibonacci quotient \(F_{p-1}/p\) corresponds to a weight-\(1\),
+level-\(5\) interval sum.
+
+Applying the rational-function matrix construction of \cite{Bachmann}
+directly at level~\(5\) does not close the determinant inequality, because
+the boundary terms depend on \(p\bmod5\), halving the density of
+contributing primes so that the rank drop falls short of the denominator
+bound. Instead, we use a triangular cross-sum identity
+(Section~\ref{sec:cross}) to construct a symmetric \(3m\times3m\) rational
+moment matrix \(M_m\) from six power series \(L_{ab}(u)\)
+(Section~\ref{sec:matrix}). Modulo any split Wall--Sun--Sun prime \(p\),
+\(M_m\) reduces in degrees \(i+j\le p-2\) to a Gram matrix of binomial
+moments of \(1\) and two harmonic partial sums \(P_0,P_{1/5}\) on an
+interval of length \((p\pm1)/5\). A finite-difference zero lemma
+(Section~\ref{sec:zero}) shows that \(\det M_m\not\equiv0\pmod p\) whenever
+\(p=15m\pm1\) is Wall--Sun--Sun. Comparing an analytic upper bound
+(Section~\ref{sec:analytic}) with \(p\)-adic denominator and rank-drop
+estimates via the product formula (Section~\ref{sec:density}) yields
+Theorem~\ref{thm:main}.
+
+\section{The Fibonacci quotient and harmonic sums}
+\label{sec:fibonacci}
+
+Fix a split prime \(p\equiv\pm1\pmod5\) (so \(p\ge11\)). Set
+\(N_j=\lfloor jp/5\rfloor\) (\(0\le j\le5\)),
+\(I_j=(N_j,N_{j+1}]\cap\{1,\ldots,p-1\}\), and
+\(S_j=\sum_{k\in I_j}k^{-1}\in\F_p\) (\(0\le j\le4\)). Because
+\(5\nmid p\), we have \(p-N_{j+1}=N_{4-j}+1\) for \(0\le j\le3\), so
+\(k\mapsto p-k\) maps \(I_j\) bijectively onto \(I_{4-j}\) for all
+\(0\le j\le4\) (taking the inverse of \(j=0\) for \(j=4\)); hence
+\begin{equation}\label{eq:reflection}
+ S_2=0,\qquad S_3=-S_1,\qquad S_4=-S_0.
+\end{equation}
+Write \(\ell_p(X)=\sum_{k=1}^{p-1}X^k/k\).
+
+\begin{lemma}\label{lem:williams}
+Let \(p\equiv\pm1\pmod5\) be prime, \(\zeta=e^{2\pi i/5}\), and
+\(R=\Z_{(p)}[\zeta]\). With \(\varphi=-\zeta^2-\zeta^3=(1+\sqrt5)/2\) and
+\(\psi=1-\varphi\), we have
+\[
+ S_1\equiv \frac52\,\frac{F_{p-1}}{p}
+     \equiv -\ell_p(\varphi)
+     \equiv -\ell_p(\psi)
+     \pmod{pR}.
+\]
+In particular, \(p^2\mid F_{p-1}\) if and only if \(S_1=0\) in \(\F_p\),
+and if and only if \(\ell_p(\varphi)\equiv0\pmod{pR}\).
+\end{lemma}
+
+\begin{proof}
+Since \(1,\zeta,\zeta^2,\zeta^3\) form a \(\Z_{(p)}\)-basis of \(R\), the
+reduction \(\F_p\to R/pR\) is injective. From \(1+\zeta+\cdots+\zeta^4=0\)
+we obtain \(\varphi\psi=-1\),
+\(\sqrt5=2\varphi-1=\varphi-\psi=\zeta+\zeta^4-\zeta^2-\zeta^3\), and
+\(1+\zeta=-\zeta^3\varphi\). Because \(\prod_{b=1}^4(1-\zeta^b)=5\in R^\times\),
+all of \(1-\zeta^b\), \(\sqrt5\), \(\varphi\), and \(\psi\) lie in
+\(R^\times\).
+
+Let \(\sigma\in\operatorname{Gal}(\Q(\zeta)/\Q)\) send \(\zeta\) to
+\(\zeta^p=\zeta^{\pm1}\); then \(\sigma\) fixes \(\varphi\), \(\psi\),
+and \(\sqrt5\), and \(y^p\equiv\sigma(y)\pmod{pR}\) for every \(y\in R\).
+Thus the Fermat quotient
+\(q(y)=\frac{y^p/\sigma(y)-1}{p}\bmod pR\) defines a group homomorphism
+\(q\colon R^\times\to(R/pR,+)\). Since \(p\) is odd, every root of unity
+\(\omega=\pm\zeta^r\) satisfies \(\omega^p=\pm\zeta^{rp}=\sigma(\omega)\),
+so \(q(\omega)=0\).
+
+For \(1\le k<p\),
+\(\frac{(-1)^k}{p}\binom{p}{k}=\frac{(-1)^k}{k}\binom{p-1}{k-1}\equiv-\frac1k\pmod p\),
+giving
+\begin{equation}\label{eq:binom-ell}
+ (1-X)^p\equiv 1-X^p-p\ell_p(X)\pmod{p^2\Z_{(p)}[X]}.
+\end{equation}
+Evaluating \eqref{eq:binom-ell} at \(X=\zeta^a\) (\(a=1,2\)) and dividing
+by \(p\sigma(1-\zeta^a)=p(1-\zeta^{ap})\) yields
+\(\ell_p(\zeta^a)/(1-\zeta^{ap})\equiv -q(1-\zeta^a)\pmod{pR}\).
+On the other hand, writing \(5k=jp+r\) (\(1\le r<p\)) bijectively pairs
+\(k\in I_j\) with \(r\in\{1,\ldots,p-1\}\) satisfying \(r\equiv-jp\pmod5\),
+with \(1/k\equiv5/r\pmod p\). By \eqref{eq:reflection}, for \(a=1,2\),
+\[
+ 5\ell_p(\zeta^a)
+ \equiv\sum_{j=0}^4\zeta^{-ajp}S_j
+ =(1-\zeta^{ap})\bigl(S_0+(1+\zeta^{ap}+\zeta^{-ap})S_1\bigr)
+ \pmod{pR}.
+\]
+Dividing by \(1-\zeta^{ap}\), subtracting \(a=2\) from \(a=1\), and using
+\(\zeta^p=\zeta^{\pm1}\) gives
+\[
+ \sqrt5\,S_1
+ =(\zeta^p+\zeta^{-p}-\zeta^{2p}-\zeta^{-2p})S_1
+ \equiv 5\bigl(q(1-\zeta^2)-q(1-\zeta)\bigr)
+ =5q(1+\zeta)=5q(-\zeta^3\varphi)=5q(\varphi)\pmod{pR}.
+\]
+Since \(\sigma(\varphi)=\varphi\), \(\sigma(\psi)=\psi\), and
+\(q(\psi)=-q(\varphi)\), we have
+\(\varphi^{p-1}\equiv1+pq(\varphi)\) and
+\(\psi^{p-1}\equiv1-pq(\varphi)\pmod{p^2R}\). By Binet's formula,
+\(F_{p-1}=(\varphi^{p-1}-\psi^{p-1})/\sqrt5\) is divisible by \(p\) and
+\(F_{p-1}/p\equiv 2q(\varphi)/\sqrt5\equiv \frac25 S_1\pmod{pR}\).
+Finally, substituting \(X=\varphi\) into \eqref{eq:binom-ell} (with
+\(1-\varphi=\psi\)) gives
+\[
+ \ell_p(\varphi)\equiv\frac{1-\varphi^p-\psi^p}{p}
+ \equiv\frac{1-\varphi(1+pq(\varphi))-\psi(1-pq(\varphi))}{p}
+ =-\sqrt5\,q(\varphi)\equiv -S_1\pmod{pR},
+\]
+and the same holds with \(\varphi\) and \(\psi\) interchanged.
+\end{proof}
+
+\section{A triangular cross sum}
+\label{sec:cross}
+
+For a split prime \(p\equiv\pm1\pmod5\), write \(p=5M+\eta\) with
+\(\eta\in\{+1,-1\}\) and \(M=(p-\eta)/5\). Put
+\[
+ (a_1,a_2,L,U)=
+ \begin{cases}
+  (M,2M,M,2M)&\text{if }p=5M+1\ (\eta=+1),\\
+  (3M-1,2M-1,3M-1,4M-1)&\text{if }p=5M-1\ (\eta=-1).
+ \end{cases}
+\]
+Then \(U-L=M\), \((L,U]=\{a_1+k:1\le k\le M\}\) is \(I_1\) (for
+\(\eta=+1\)) or \(I_3\) (for \(\eta=-1\)), and
+\(\{a_2+t:1\le t\le M\}=I_2\). Set \(c=1/5\in\F_p\); since
+\(5M\equiv-\eta\pmod p\), we have \(c\equiv-\eta M\pmod p\), so
+\begin{equation}\label{eq:shift-align}
+ a_1+k-c\equiv a_1+k+\eta M=a_2+k\pmod p
+ \qquad(1\le k\le M).
+\end{equation}
+Define \(C=\sum_{1\le k<t\le M}\frac{1}{(a_1+k)(a_2+t)}\) and
+\(C'=\sum_{1\le t<k\le M}\frac{1}{(a_1+k)(a_2+t)}\) in \(\F_p\).
+
+\begin{lemma}\label{lem:cross}
+In \(\F_p\), \(C=\frac{\eta}{2}S_1^2\) and
+\(C'=-\frac{\eta}{2}S_1^2+5\eta S_1\). In particular, \(S_1=0\) implies
+\(C=C'=0\).
+\end{lemma}
+
+\begin{proof}
+For both \(\eta=+1\) (where \(I_1=(M,2M]\), \(I_2=(2M,3M]\),
+\(I_3=(3M,4M]\)) and \(\eta=-1\) (where \(I_1=[M,2M-1]\),
+\(I_2=[2M,3M-1]\), \(I_3=[3M,4M-1]\)), every \((x,z)\in I_1^2\) satisfies
+\(x+z\in I_2\cup I_3\). Thus \(I_1^2=\Delta_2\sqcup\Delta_3\), where
+\(\Delta_j=\{(x,z)\in I_1^2:x+z\in I_j\}\). Moreover, \((x,z)\in\Delta_3\)
+if and only if \(y=p-x-z\in I_1\), so triple symmetrization yields
+\[
+ \sum_{(x,z)\in\Delta_3}\frac{1}{xz}
+ =\frac13\sum_{\substack{x,y,z\in I_1\\ x+y+z=p}}
+   \left(\frac{1}{xz}+\frac{1}{xy}+\frac{1}{yz}\right)
+ =\frac13\sum_{\substack{x,y,z\in I_1\\ x+y+z=p}}\frac{x+y+z}{xyz}
+ =0.
+\]
+Hence \(\sum_{\Delta_2}\frac{1}{xz}=S_1^2\), and symmetry of \(\Delta_2\)
+with \(\frac{1}{x(x+z)}+\frac{1}{z(x+z)}=\frac{1}{xz}\) gives
+\begin{equation}\label{eq:delta2}
+ \sum_{(x,z)\in\Delta_2}\frac{1}{x(x+z)}
+ =\frac12\sum_{(x,z)\in\Delta_2}\frac{1}{xz}
+ =\frac12 S_1^2.
+\end{equation}
+If \(p=5M+1\), writing \(x=M+k\) and \(x+z=2M+t\) identifies \(\Delta_2\)
+with \(\{1\le k<t\le M\}\), so \eqref{eq:delta2} gives \(C=\frac12 S_1^2\).
+If \(p=5M-1\), reflection \(x=p-(a_1+k)=2M-k\in I_1\) and
+\(w=p-(a_2+t)=3M-t\in I_2\) satisfies \(w-x=M+k-t\in I_1\) if and only if
+\(1\le t\le k\le M\), with \((a_1+k)(a_2+t)\equiv xw\pmod p\); hence
+\(\sum_{1\le t\le k\le M}\frac{1}{(a_1+k)(a_2+t)}=\frac12 S_1^2\). Since
+the full rectangle sum is \(S_3S_2=0\) by \eqref{eq:reflection}, we get
+\(C=-\frac12 S_1^2\).
+
+Finally, in both cases \(C+C'+D=(\eta S_1)S_2=0\), where by
+\eqref{eq:shift-align} and \eqref{eq:reflection} the diagonal sum is
+\(D=\sum_{k=1}^M\frac{1}{(a_1+k)(a_1+k-c)}=\frac1c(S_2-\eta S_1)=-5\eta S_1\).
+Thus \(C'=-C-D=-\frac{\eta}{2}S_1^2+5\eta S_1\).
+\end{proof}
+
+\section{The symmetric matrix and generating-series reduction}
+\label{sec:matrix}
+
+In \(\Q[[u]]\) with \(T=1+u\), put \(\alpha=-1/5\), \(\beta=-2/5\), and
+\(c=1/5\). Define linear operators \(\normint\) and \(J_d\) (\(d\in\Q\)) on
+\(\Q[[u]]\) by
+\[
+ \normint(H)(u)=\frac1u\int_0^u H(v)\,\dd v
+ \qquad\Bigl([u^\ell]\normint(H)=\frac{[u^\ell]H}{\ell+1}\Bigr),
+ \qquad
+ J_d(H)=T^d\normint(T^{-d}H).
+\]
+Set \(A=(T^\beta-T^\alpha)/u\in\Q[[u]]\), \(R_d=J_d(A)\), and define six
+symmetric series \(L_{ab}=L_{ba}\in\Q[[u]]\) (\(0\le a,b\le2\)) by
+\begin{gather*}
+ L_{00}=A,\qquad L_{01}=L_{10}=-R_0,\qquad L_{02}=L_{20}=-R_c,\\
+ L_{11}=J_0\bigl((1+T^{-1})R_0\bigr),\qquad
+ L_{22}=J_c\bigl((1+T^{-1})R_c\bigr),\qquad
+ L_{12}=L_{21}=J_0(R_c)+J_c(R_0)-\frac{R_c-R_0}{c}.
+\end{gather*}
+For each \(m\ge1\), define the symmetric \(3m\times3m\) rational matrix
+\(M_m\), indexed by \((i,a)\) with \(0\le i<m\) and \(a\in\{0,1,2\}\), by
+\begin{equation}\label{eq:Mm-def}
+ (M_m)_{(i,a),(j,b)}=[x^i y^j]\,L_{ab}(x+y+xy).
+\end{equation}
+
+For a split prime \(p=5M+\eta\) with \(L,U\) as in Section~\ref{sec:cross}
+and \(c=1/5\in\F_p\), define \(P_d(n)=\sum_{L<k<n}(k-d)^{-1}\in\F_p\) for
+\(n\in(L,U+1]\) and \(d\in\{0,c\}\). Then \(P_0(L+1)=P_c(L+1)=0\),
+\(P_0(U+1)=\eta S_1\), and \(P_c(U+1)=S_2=0\). Set \(f_0=1\), \(f_1=P_0\),
+\(f_2=P_c\), and define the \(3m\times3m\) Gram matrix \(G_{p,m}\) over
+\(\F_p\) by
+\[
+ (G_{p,m})_{(i,a),(j,b)}
+ =\sum_{n\in(L,U]}\binom{n-1}{i}\binom{n-1}{j}f_a(n)f_b(n)
+ \qquad(0\le i,j<m,\ 0\le a,b\le2).
+\]
+
+\begin{proposition}\label{prop:reduction}
+Let \(p=5M+\eta\) be a split Wall--Sun--Sun prime (\(S_1=0\)). Then for all
+\(0\le a,b\le2\), the coefficients \([u^\ell]L_{ab}\) with
+\(0\le\ell\le p-2\) are \(p\)-integral, and in \(\F_p[u]/(u^{p-1})\) we have
+\begin{equation}\label{eq:Gab-Lab}
+ G_{ab}(u):=\sum_{n\in(L,U]}f_a(n)f_b(n)\,T^{n-1}
+ \equiv\eta L_{ab}(u)\pmod{u^{p-1}}.
+\end{equation}
+Consequently, for all \(0\le i,j<m\) with \(i+j\le p-2\) and all
+\(0\le a,b\le2\), the entry \((M_m)_{(i,a),(j,b)}\) is \(p\)-integral and
+satisfies \((M_m)_{(i,a),(j,b)}\equiv\eta(G_{p,m})_{(i,a),(j,b)}\pmod p\).
+\end{proposition}
+
+\begin{proof}
+Since \(p\ne5\), \(\alpha,\beta,c\) lie in \(\Z_{(p)}\), so
+\(T^d=\sum_{k\ge0}\binom{d}{k}u^k\in\Z_{(p)}[[u]]\) for
+\(d\in\{\alpha,\beta,\pm c,-1\}\) and \(A\in\Z_{(p)}[[u]]\). Because
+\(\ell+1\in\Z_{(p)}^\times\) for \(0\le\ell\le p-2\), all \([u^\ell]L_{ab}\)
+(\(\ell\le p-2\)) lie in \(\Z_{(p)}\), and \(\normint,J_d\) descend to
+\(\F_p[u]/(u^{p-1})\).
+
+In \(\F_p[u]/(u^p)\), \(T^d=\sum_{k=0}^{p-1}\binom{d}{k}u^k\) depends only
+on \(d\in\F_p\) and satisfies \(T^aT^b\equiv T^{a+b}\pmod{u^p}\) and
+\((T^d)'\equiv dT^{d-1}\pmod{u^{p-1}}\). Because \(1,\ldots,p-1\) are units
+in \(\F_p\), any \(F\in\F_p[u]/(u^p)\) with \(F(0)=0\) and
+\(F'\equiv H\pmod{u^{p-1}}\) satisfies \(F\equiv u\normint(H)\pmod{u^p}\).
+Applying this to \(F(u)=\sum_{L<k\le U}\frac{w(k)}{k-d}T^{k-d}\) shows that
+for any \(d\in\{0,c\}\) and any \(w\colon(L,U]\to\F_p\) with
+\(\sum_{L<k\le U}\frac{w(k)}{k-d}=0\),
+\begin{equation}\label{eq:sbp-principle}
+ \sum_{L<k\le U}\frac{w(k)}{k-d}T^k
+ =T^d F(u)
+ \equiv u\,J_d\!\left(\sum_{L<k\le U}w(k)T^{k-1}\right)\pmod{u^p}.
+\end{equation}
+
+We now verify \eqref{eq:Gab-Lab} using \(P_0(U+1)=P_c(U+1)=0\) and
+\(C=C'=0\) (Lemma~\ref{lem:cross}).
+
+\emph{Case \((0,0)\).} We have \(uG_{00}=\sum_{L<n\le U}(T^n-T^{n-1})=T^U-T^L\).
+When \(\eta=+1\), \(L=M\equiv\alpha\) and \(U=2M\equiv\beta\pmod p\); when
+\(\eta=-1\), \(L=3M-1\equiv\beta\) and \(U=4M-1\equiv\alpha\pmod p\). Thus
+\(uG_{00}\equiv\eta(T^\beta-T^\alpha)\pmod{u^p}\), so
+\(G_{00}\equiv\eta A=\eta L_{00}\pmod{u^{p-1}}\).
+
+\emph{Cases \((0,1)\) and \((0,2)\).} For \(d\in\{0,c\}\), write
+\(G_{0,d}=\sum_{L<n\le U}P_d(n)T^{n-1}\). Summation by parts using
+\(P_d(L+1)=P_d(U+1)=0\) gives
+\(uG_{0,d}=-\sum_{L<k\le U}\frac{1}{k-d}T^k\). Since
+\(\sum_{L<k\le U}\frac{1}{k-d}=P_d(U+1)=0\), \eqref{eq:sbp-principle} with
+\(w\equiv1\) yields \(G_{0,d}\equiv-J_d(G_{00})\equiv-\eta R_d\pmod{u^{p-1}}\).
+
+\emph{Cases \((1,1)\) and \((2,2)\).} For \(d\in\{0,c\}\), write
+\(G_{d,d}=\sum_{L<n\le U}P_d(n)^2 T^{n-1}\). Summation by parts gives
+\[
+ uG_{d,d}=-\sum_{L<k\le U}\bigl(P_d(k+1)^2-P_d(k)^2\bigr)T^k
+         =-\sum_{L<k\le U}\frac{P_d(k)+P_d(k+1)}{k-d}T^k.
+\]
+The sum of coefficients telescopes to \(P_d(U+1)^2-P_d(L+1)^2=0\), and
+shifting \(n=k+1\) yields \(\sum_{L<k\le U}P_d(k+1)T^{k-1}=T^{-1}G_{0,d}\).
+Hence \eqref{eq:sbp-principle} gives
+\(G_{d,d}\equiv -J_d\bigl((1+T^{-1})G_{0,d}\bigr)\equiv\eta J_d\bigl((1+T^{-1})R_d\bigr)\pmod{u^{p-1}}\).
+
+\emph{Case \((1,2)\).} Summation by parts gives
+\(uG_{12}=-\sum_{L<k\le U}\bigl(P_0(k+1)P_c(k+1)-P_0(k)P_c(k)\bigr)T^k\),
+where
+\[
+ P_0(k+1)P_c(k+1)-P_0(k)P_c(k)
+ =\frac{P_c(k)}{k}+\frac{P_0(k)}{k-c}
+  +\frac1c\left(\frac{1}{k-c}-\frac1k\right).
+\]
+By \eqref{eq:shift-align}, the sums of these four terms over \(L<k\le U\)
+are \(C'\), \(C\), \(\frac1c P_c(U+1)\), and \(-\frac1c P_0(U+1)\), all
+zero. Applying \eqref{eq:sbp-principle} to each term and dividing by \(u\)
+gives
+\begin{align*}
+ G_{12}&\equiv -J_0(G_{02})-J_c(G_{01})
+               -\frac1c\bigl(J_c(G_{00})-J_0(G_{00})\bigr)\\
+       &\equiv \eta\left(J_0(R_c)+J_c(R_0)-\frac{R_c-R_0}{c}\right)
+        \pmod{u^{p-1}},
+\end{align*}
+completing \eqref{eq:Gab-Lab}.
+
+Finally, setting \(u=x+y+xy\) gives
+\(T^{n-1}=(1+x)^{n-1}(1+y)^{n-1}=\sum_{i,j\ge0}\binom{n-1}{i}\binom{n-1}{j}x^iy^j\).
+Because every monomial in \((x+y+xy)^\ell\) has total degree at least
+\(\ell\), \([x^iy^j]H(x+y+xy)\) depends only on \([u^\ell]H\) for
+\(\ell\le i+j\), so \eqref{eq:Gab-Lab} gives the entrywise congruence for
+\(i+j\le p-2\).
+\end{proof}
+
+\section{Nonvanishing via finite differences}
+\label{sec:zero}
+
+\begin{lemma}[Zero Lemma]\label{lem:zero}
+Let \(p>d\ge1\) be prime and integer, and let \(r\ge1\). Suppose
+\(\gamma_1,\ldots,\gamma_r\in\F_p\) are such that the \(r\) sets
+\(\{\gamma_b-i:0\le i<d\}\) (\(1\le b\le r\)) are pairwise disjoint, and
+\(L\in\Z\) satisfies \(k-\gamma_b\not\equiv0\pmod p\) for all
+\(k\in(L,L+(r+1)d)\) and \(1\le b\le r\). Put
+\(h_b(n)=\sum_{L<k<n}(k-\gamma_b)^{-1}\in\F_p\) for
+\(n\in(L,L+(r+1)d]\). If polynomials \(q_0,q_1,\ldots,q_r\in\F_p[X]\) of
+degree \(<d\) satisfy
+\[
+ g(n):=q_0(n)+\sum_{b=1}^r q_b(n)h_b(n)=0
+ \qquad\text{for all }n\in(L,L+(r+1)d],
+\]
+then \(q_0=q_1=\cdots=q_r=0\).
+\end{lemma}
+
+\begin{proof}
+Since \(d<p\), each set \(\{\gamma_b-i:0\le i<d\}\) has size \(d\); their
+pairwise disjointness implies \(rd\le p\), so the \(rd\) integers in
+\((L,L+rd]\) are distinct in \(\F_p\). Let \(\Delta f(n)=f(n+1)-f(n)\).
+Then \(\Delta^d g(n)=0\) for all \(n\in(L,L+rd]\), and \(\Delta^d q_0=0\).
+
+From \(\Delta h_b(n)=(n-\gamma_b)^{-1}\), induction on \(j\ge1\) gives
+\(\Delta^j h_b(n)=(-1)^{j-1}(j-1)!/\prod_{i=0}^{j-1}(n-\gamma_b+i)\).
+Iterating \(\Delta(qh)(n)=(\Delta q(n))h(n+1)+q(n)\Delta h(n)\) via the
+binomial theorem yields the discrete Leibniz rule
+\[
+ \Delta^d(q_b h_b)(n)
+ =\sum_{k=0}^{d-1}\binom{d}{k}\bigl(\Delta^k q_b(n)\bigr)
+  \bigl(\Delta^{d-k}h_b(n+k)\bigr)
+ =\frac{N_b(n)}{D_b(n)},
+\]
+where \(D_b(X)=\prod_{i=0}^{d-1}(X-\gamma_b+i)\) and
+\[
+ N_b(X)=\sum_{k=0}^{d-1}(-1)^{d-k-1}\binom{d}{k}(d-k-1)!\,
+        \bigl(\Delta^k q_b(X)\bigr)\prod_{i=0}^{k-1}(X-\gamma_b+i)
+        \in\F_p[X]
+\]
+has degree \(<d\). For \(n\in(L,L+rd]\) and \(0\le i<d\), we have
+\(n+i\in(L,L+(r+1)d)\), so \(D_b(n)\ne0\) in \(\F_p\). Clearing denominators
+in \(\sum_{b=1}^r N_b(n)/D_b(n)=0\) yields the polynomial
+\(P(X)=\sum_{b=1}^r N_b(X)\prod_{a\ne b}D_a(X)\) of degree \(<rd\)
+vanishing at the \(rd\) distinct points \(n\in(L,L+rd]\), so \(P=0\).
+Because the root sets \(\{\gamma_b-i:0\le i<d\}\) of \(D_1,\ldots,D_r\)
+are pairwise disjoint, \(D_1,\ldots,D_r\) are pairwise coprime in
+\(\F_p[X]\). Thus \(D_b\mid N_b\), and \(\deg N_b<d=\deg D_b\) forces
+\(N_b=0\) for all \(1\le b\le r\).
+
+Suppose for contradiction that \(q_b\ne0\), with degree \(e<d\) and leading
+coefficient \(a_e\ne0\). Then \(\Delta^k q_b=0\) for \(k>e\), while
+\(\Delta^k q_b(X)=a_e\frac{e!}{(e-k)!}X^{e-k}+(\text{lower terms})\) for
+\(0\le k\le e\), so
+\[
+ [X^e]N_b(X)
+ =a_e\sum_{k=0}^e (-1)^{d-k-1}\binom{d}{k}(d-k-1)!\,\frac{e!}{(e-k)!}
+ =(-1)^{d-1}a_e\,d!\sum_{k=0}^e\frac{(-1)^k\binom{e}{k}}{d-k}.
+\]
+Evaluating the partial-fraction decomposition
+\(e!/\prod_{j=0}^e(X-j)=\sum_{k=0}^e(-1)^{e-k}\binom{e}{k}/(X-k)\) at
+\(X=d\) gives
+\(d!\sum_{k=0}^e(-1)^k\binom{e}{k}/(d-k)=(-1)^e e!(d-1-e)!\). Hence
+\([X^e]N_b(X)=(-1)^{d-1-e}a_e\,e!(d-1-e)!\not\equiv0\pmod p\) (as
+\(e<d<p\)), contradicting \(N_b=0\). Therefore \(q_1=\cdots=q_r=0\), and
+then \(q_0\) vanishes on \((L,L+(r+1)d]\) with \(\deg q_0<d\), so \(q_0=0\).
+\end{proof}
+
+\begin{corollary}\label{cor:nonvanishing}
+If \(m\ge1\) and \(p=15m\pm1\) is a Wall--Sun--Sun prime, then
+\(\det M_m\not\equiv0\pmod p\); in particular, \(\det M_m\ne0\) in \(\Q\).
+\end{corollary}
+
+\begin{proof}
+Here \(p=5M+\eta\) with \(M=3m\) and \(2m-2\le 15m-3\le p-2\), so
+Proposition~\ref{prop:reduction} gives \(M_m\equiv\eta G_{p,m}=\eta V^T V\pmod p\),
+where \(V\) is the \(3m\times3m\) matrix over \(\F_p\) with entries
+\(V_{n,(i,a)}=\binom{n-1}{i}f_a(n)\) for \(n\in(L,L+3m]\), \(0\le i<m\),
+and \(0\le a\le2\).
+
+Apply Lemma~\ref{lem:zero} with \(r=2\), \(d=m<p\), \(\gamma_1=0\), and
+\(\gamma_2=c=1/5\in\F_p\). The sets \(\{-i:0\le i<m\}\) and
+\(\{1/5-i:0\le i<m\}\) are disjoint in \(\F_p\), since
+\(0<|5(i_2-i_1)-1|\le5m-4<15m-1\le p\) for \(|i_2-i_1|<m\). For
+\(k\in(L,L+3m)\), both \(k\) and \(k-c\equiv k+\eta(3m)\) lie strictly
+between \(0\) and \(p\), hence are nonzero in \(\F_p\). Since \(m<p\), the
+polynomials \(\binom{X-1}{i}\) (\(0\le i<m\)) span all polynomials of
+degree \(<m\) in \(\F_p[X]\), so Lemma~\ref{lem:zero} implies \(\ker V=0\).
+Thus \(\det V\not\equiv0\pmod p\) and
+\(\det M_m\equiv\eta^{3m}(\det V)^2\not\equiv0\pmod p\).
+\end{proof}
+
+\section{Analytic upper bound}
+\label{sec:analytic}
+
+\begin{proposition}\label{prop:analytic}
+As \(m\to\infty\), \(\log|\det M_m|\le -3(\log3)\,m^2+O(m\log m)\).
+\end{proposition}
+
+\begin{proof}
+Set \(F_{ab}(t)=L_{ab}(e^t-1)\). On the strip
+\(\Omega=\{t\in\C:|\operatorname{Im}t|<2\pi\}\), \(e^t-1\) vanishes only
+at \(t=0\), so \(A(e^t-1)=(e^{\beta t}-e^{\alpha t})/(e^t-1)\) has a
+removable singularity at \(t=0\) and is holomorphic on \(\Omega\). Whenever
+\(H(e^t-1)\) is holomorphic on \(\Omega\), substituting \(v=e^s-1\) along
+the segment from \(0\) to \(t\) gives
+\[
+ J_d(H)(e^t-1)=\frac{e^{dt}}{e^t-1}\int_0^t e^{(1-d)s}H(e^s-1)\,\dd s,
+\]
+which is again holomorphic on \(\Omega\). Since \(1+T^{-1}=1+e^{-t}\) is
+entire, all six functions \(F_{ab}(t)\) are holomorphic on \(\Omega\), and
+in particular on \(|t|<2\pi\).
+
+Since \(1+x+y+xy=(1+x)(1+y)=e^{\log(1+x)+\log(1+y)}\), we have
+\((M_m)_{(i,a),(j,b)}=[x^iy^j]\,F_{ab}(\log(1+x)+\log(1+y))\). Let \(U\) be
+the \(m\times m\) unit upper-triangular matrix defined by
+\((e^z-1)^i=\sum_{k=i}^\infty U_{i,k}z^k\) (\(U_{i,i}=1\)). Setting
+\(x=e^z-1\) and \(y=e^w-1\), only indices \(i\le k\) and \(j\le l\)
+contribute to \([z^kw^l]\), so
+\(\widetilde M_m=(U^T\otimes I_3)M_m(U\otimes I_3)\) has
+\(\det\widetilde M_m=\det M_m\) and
+\((\widetilde M_m)_{(k,a),(l,b)}=[z^kw^l]\,F_{ab}(z+w)\).
+
+Because \(2\cdot3=6<2\pi\), we have
+\(B:=\max_{a,b}\sup_{|t|\le6}|F_{ab}(t)|<\infty\). Cauchy's inequality on
+\(|z|\le3\), \(|w|\le3\) gives
+\(|(\widetilde M_m)_{(k,a),(l,b)}|\le B\cdot3^{-k-l}\). Scaling row
+\((k,a)\) by \(3^k\) and column \((l,b)\) by \(3^l\) yields a
+\(3m\times3m\) matrix with entries bounded by \(B\), so Hadamard's
+inequality gives
+\(|\det M_m|\cdot 3^{3m(m-1)}\le(3m)^{3m/2}B^{3m}\). Taking logarithms
+completes the proof.
+\end{proof}
+
+\section{Denominators, rank drop, and positive lower density}
+\label{sec:density}
+
+Set \(\wt(0)=0\) and \(\wt(1)=\wt(2)=1\). For each prime \(p\), we obtain a
+\(p\)-integral scaled matrix \(M_m^{(p)}\) by scaling rows and columns of
+\(M_m\) by powers of \(p\), with total determinant exponent \(E_p\) so that
+\(\det M_m^{(p)}=p^{E_p}\det M_m\).
+
+\begin{lemma}[Denominators]\label{lem:denoms}
+For every \(m\ge1\) and prime \(p\), there is a diagonal scaling
+\(M_m^{(p)}\) with entries in \(\Z_{(p)}\) and total exponent \(E_p\ge0\)
+such that:
+\begin{enumerate}
+\item For \(p=5\), \(E_5=\frac{15}{4}m^2+O(m\log m)\).
+\item For \(p\le\sqrt{2m}\) (\(p\ne5\)),
+      \(E_p\le 4m\lfloor\log_p(2m)\rfloor\).
+\item For \(p>\sqrt{2m}\) (\(p\ne5\)), \(M_m^{(p)}\) scales row \((i,a)\)
+      by \(p^{\wt(a)\ind[i+m\ge p]}\) and column \((j,b)\) by
+      \(p^{\wt(b)\ind[j+m\ge p]}\), giving
+      \(E_p=4\sum_{i=0}^{m-1}\ind[p\le i+m]\).
+\end{enumerate}
+Consequently, as \(m\to\infty\),
+\begin{equation}\label{eq:denom-sum}
+ \sum_p E_p\log p
+ =\left(\frac{15}{4}\log5+6\right)m^2+o(m^2).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since \([x^iy^j]L_{ab}(x+y+xy)\) is a \(\Z\)-linear combination of
+\([u^\ell]L_{ab}\) for \(\ell\le i+j\le2m-2\), we bound
+\(v_p([u^\ell]L_{ab})\).
+
+\emph{Case \(p=5\).} For \(5\nmid r\) and \(k\ge0\), Legendre's formula
+gives \(v_5(\binom{r/5}{k})=-k-v_5(k!)=-\frac{5k-s_5(k)}{4}\ge-\frac54k\)
+(where \(s_5(k)\) is the base-\(5\) digit sum of \(k\)),
+so \(v_5([u^\ell]A)\ge-\frac54(\ell+1)\). Multiplication by \(T^{\pm c}\)
+or \(1+T^{-1}\) preserves any bound \(-\frac54(\ell+1)-K(\ell)\) with
+\(K(\ell)\) nondecreasing, while
+\(\normint\) subtracts \(v_5(\ell+1)\le\lfloor\log_5(\ell+1)\rfloor\) and
+\(1/c=5\) has positive \(5\)-adic valuation. Hence
+\(v_5([u^\ell]L_{ab})\ge-\frac54(\ell+1)-(\wt(a)+\wt(b))\lfloor\log_5(\ell+1)\rfloor\).
+With \(e_5=\lfloor\log_5(2m)\rfloor\), scaling row \((i,a)\) by
+\(5^{\lceil 5i/4\rceil+1+\wt(a)e_5}\) and column \((j,b)\) by
+\(5^{\lceil 5j/4\rceil+1+\wt(b)e_5}\) clears all \(5\)-adic denominators
+(since \(\lceil5i/4\rceil+\lceil5j/4\rceil+2\ge\frac54(i+j+1)\)) and gives
+\(E_5=6\sum_{i=0}^{m-1}(\lceil5i/4\rceil+1)+4me_5=\frac{15}{4}m^2+O(m\log m)\).
+
+\emph{Case \(p\ne5\).} Here \(T^d\in\Z_{(p)}[[u]]\) for
+\(d\in\{\alpha,\beta,\pm c,-1\}\) and \(1/c=5\in\Z_{(p)}^\times\), so each
+application of \(\normint\) subtracts at most
+\(\lfloor\log_p(\ell+1)\rfloor\) from \(v_p([u^\ell])\); thus
+\(v_p([u^\ell]L_{ab})\ge-(\wt(a)+\wt(b))\lfloor\log_p(\ell+1)\rfloor\).
+For \(p\le\sqrt{2m}\), scaling every weight-\(1\) row and column by
+\(p^{\lfloor\log_p(2m)\rfloor}\) suffices and gives
+\(E_p=4m\lfloor\log_p(2m)\rfloor\). For \(p>\sqrt{2m}\), every
+\(\ell\le i+j\le2m-2\) has \(\ell+1<2m<p^2\), so
+\(\lfloor\log_p(\ell+1)\rfloor\in\{0,1\}\) is nonzero only when
+\(\ell\ge p-1\). Whenever \(i+j\ge p-1\), the bounds \(i,j\le m-1\) force
+both \(i+m\ge p\) and \(j+m\ge p\), so the scaling in~(3) supplies
+\(p^{\wt(a)+\wt(b)}\) on every such entry and makes \(M_m^{(p)}\)
+\(p\)-integral.
+
+Finally, \(\sum_{p\le\sqrt{2m},\,p\ne5}E_p\log p\le4m\sqrt{2m}\log(2m)=o(m^2)\),
+and by the prime number theorem \(\theta(y)=\sum_{p\le y}\log p=y+o(y)\),
+\[
+ \sum_{\substack{p>\sqrt{2m}\\ p\ne5}}E_p\log p
+ =4\sum_{i=0}^{m-1}\bigl(\theta(i+m)-\theta(\sqrt{2m})-O(1)\bigr)
+ =4\sum_{i=0}^{m-1}(i+m)+o(m^2)
+ =6m^2+o(m^2).
+\]
+Adding \(E_5\log5\) yields \eqref{eq:denom-sum}.
+\end{proof}
+
+\begin{lemma}[Rank drop]\label{lem:rank-drop}
+Let \(m\ge3\), and let \(p\equiv\pm1\pmod5\) be a Wall--Sun--Sun prime.
+Then
+\[
+ v_p(\det M_m^{(p)})
+ \ge r_m(p)
+ :=\max\!\left(0,\;3m-\frac{p+1}{5}-3(2m-p)_+\right),
+ \qquad u_+=\max(u,0).
+\]
+\end{lemma}
+
+\begin{proof}
+We may assume \(r_m(p)>0\), which forces \(p>m>\sqrt{2m}\) (as \(m\ge3\)),
+so \(M_m^{(p)}\) is given by Lemma~\ref{lem:denoms}(3). Let \(A_p\) be the
+submatrix of \(M_m^{(p)}\) formed by the rows \((i,a)\) with \(i<p-m\). On
+\(A_p\), every row has scaling~\(1\) and every entry has
+\(i+j\le(p-m-1)+(m-1)=p-2\). By Proposition~\ref{prop:reduction}, entries
+in columns with \(j<p-m\) or \(b=0\) reduce to \(\eta(G_{p,m})_{(i,a),(j,b)}\),
+whereas entries in columns with \(j\ge p-m\) and \(b\in\{1,2\}\) are
+multiplied by \(p\) and vanish modulo~\(p\). Thus \(A_p\bmod p\) is a
+column-zeroed submatrix of \(\eta G_{p,m}=\eta V^TV\), which factors
+through the \(M\)-dimensional space \(\F_p^{(L,U]}\) with
+\(M=(p-\eta)/5\le(p+1)/5\), so \(\rank_{\F_p}(A_p)\le(p+1)/5\). Restoring
+the \(3(2m-p)_+\) omitted rows yields
+\(\rank_{\F_p}(M_m^{(p)})\le(p+1)/5+3(2m-p)_+\), whence
+\(v_p(\det M_m^{(p)})\ge 3m-\rank_{\F_p}(M_m^{(p)})\ge r_m(p)\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let \(\mathcal E=\{p\text{ prime}:p\equiv\pm1\pmod5,\ p^2\nmid F_{p-1}\}\)
+and \(\theta_{\mathcal E}(x)=\sum_{p\le x,\,p\in\mathcal E}\log p\). With
+\(f(t)=\max(0,3-\frac t5-3(2-t)_+)\), we have
+\(r_m(p)=\max(0,m\,f(p/m)-\frac15)\) for all \(p\) (so \(r_m(p)=0\) for
+\(p\ge15m\)). The graph of \(f\) is a
+single triangle with base \([\frac{15}{14},15]\) of length
+\(\frac{195}{14}\) and apex \((2,\frac{13}{5})\), of area
+\(\frac12\cdot\frac{195}{14}\cdot\frac{13}{5}=\frac{507}{28}\). Since split
+primes have density \(2/\varphi(5)=1/2\), the prime number theorem for
+arithmetic progressions modulo~\(5\) \cite{Davenport} and summation by
+parts give
+\begin{equation}\label{eq:rank-sum}
+ \sum_{p\equiv\pm1\pmod5}r_m(p)\log p
+ =\frac12\left(\int_0^{15}f(t)\,\dd t\right)m^2+o(m^2)
+ =\frac{507}{56}m^2+o(m^2).
+\end{equation}
+
+Set \(\kappa=\frac{507}{56}-6-\frac{15}{4}\log5+3\log3\). Since
+\(\log3=\log\frac{1+1/2}{1-1/2}=2(\frac12+\frac{1}{24}+\cdots)>\frac{13}{12}\)
+and \(e^{5/3}>\sum_{k=0}^4\frac{(5/3)^k}{k!}=\frac{10009}{1944}>5\) (so
+\(\log5<\frac53\)), we have
+\[
+ \kappa>\frac{507}{56}-6-\frac{15}{4}\cdot\frac53+3\cdot\frac{13}{12}
+       =\frac{507}{56}-6-\frac{25}{4}+\frac{13}{4}
+       =\frac{507}{56}-9
+       =\frac{3}{56}.
+\]
+By Proposition~\ref{prop:analytic}, Lemma~\ref{lem:denoms}, and
+\eqref{eq:rank-sum}, there exists \(m_0\ge3\) such that for every
+\(m\ge m_0\) with \(\det M_m\ne0\),
+\begin{equation}\label{eq:m0-margin}
+ \sum_{p\equiv\pm1\pmod5}r_m(p)\log p
+ -\sum_p E_p\log p
+ -\log|\det M_m|
+ \ge \frac{3}{56}m^2.
+\end{equation}
+By the prime number theorem modulo~\(15\) \cite{Davenport},
+\(\sum_{3x/4<p\le x,\,p\equiv1\pmod{15}}\log p=\frac{x}{32}+o(x)\). Choose
+\(x_0\ge50\) large enough that for all \(x\ge x_0\), we have
+\(\frac{3x}{4}-1\ge 15m_0\) and
+\(\sum_{3x/4<p\le x,\,p\equiv1\pmod{15}}\log p\ge\frac{x}{40}\). Moreover,
+\(\frac{15}{728}(\frac{x}{20}-\frac{1}{15})-\frac{x}{1000}=\frac{11x-500}{364000}\ge0\)
+for all \(x\ge50\).
+
+Fix \(x\ge x_0\). If every prime \(p\equiv1\pmod{15}\) in \((3x/4,x]\) lies
+in \(\mathcal E\), then \(\theta_{\mathcal E}(x)\ge\frac{x}{40}>\frac{x}{1000}\).
+Otherwise, some prime \(p_0=15m+1\in(3x/4,x]\) is Wall--Sun--Sun. Then
+\(m\ge m_0\), \(m=(p_0-1)/15\ge\frac{x}{20}-\frac{1}{15}\), and
+\(\det M_m\ne0\) by Corollary~\ref{cor:nonvanishing}. The product formula
+for \(\det M_m\in\Q^\times\) gives
+\[
+ \log|\det M_m|
+ =\sum_p v_p(\det M_m)\log p
+ =\sum_p\bigl(v_p(\det M_m^{(p)})-E_p\bigr)\log p.
+\]
+Each \(v_p(\det M_m^{(p)})\) is nonnegative, and every split prime
+\(p\notin\mathcal E\) satisfies \(v_p(\det M_m^{(p)})\ge r_m(p)\) by
+Lemma~\ref{lem:rank-drop}; hence
+\(\sum_p v_p(\det M_m^{(p)})\log p\ge\sum_{p\equiv\pm1\pmod5}r_m(p)\log p-\sum_{p\in\mathcal E}r_m(p)\log p\).
+Combining this with \eqref{eq:m0-margin} yields
+\(\sum_{p\in\mathcal E}r_m(p)\log p\ge\frac{3}{56}m^2\). Since
+\(r_m(p)=0\) for \(p\ge15m=p_0-1\) (and \(p_0\le x\)) while
+\(r_m(p)\le\frac{13}{5}m\) for all \(p\), we have
+\(\sum_{p\in\mathcal E}r_m(p)\log p\le\frac{13}{5}m\,\theta_{\mathcal E}(x)\),
+and dividing by \(\frac{13}{5}m\) gives
+\[
+ \theta_{\mathcal E}(x)
+ \ge \frac{5}{13}\cdot\frac{3}{56}m
+ =\frac{15}{728}m
+ \ge \frac{15}{728}\left(\frac{x}{20}-\frac{1}{15}\right)
+ \ge \frac{x}{1000}.
+\]
+In both cases \(\theta_{\mathcal E}(x)\ge x/1000\), so
+\(\#\{p\le x:p\in\mathcal E\}\ge\theta_{\mathcal E}(x)/\log x\ge\frac{1}{1000}\frac{x}{\log x}\)
+for all \(x\ge x_0\). Lemma~\ref{lem:williams} gives the equivalence with
+\(\ell_p(\varphi)\not\equiv0\pmod p\).
+\end{proof}
+
+\section*{AI disclosure}
+
+This paper was prepared with the assistance of the AI models Gemini 4 Neon,
+GPT-6.2 Sol, and Claude Opus 5.5.
+
+\begin{thebibliography}{9}
+
+\bibitem{Bachmann}
+H. Bachmann,
+\textit{There are infinitely many non-Wolstenholme and non-Wieferich primes},
+preprint, version of December~6, 2026 (earlier version November~27, 2026).
+\href{https://www.henrikbachmann.com/uploads/7/7/6/3/77634444/nonwolstenholmeprimes.pdf}{Author's webpage}.
+
+\bibitem{Davenport}
+H. Davenport,
+\textit{Multiplicative Number Theory},
+3rd ed., revised by H. L. Montgomery,
+Graduate Texts in Mathematics \textbf{74},
+Springer, New York, 2000.
+
+\bibitem{Matsusaka}
+T. Matsusaka,
+\textit{One of the numbers \(Z_{\mathcal A}(3)\) and \(Z_{\mathcal A}(5)\) is non-zero},
+\href{https://arxiv.org/abs/2611.36287}{arXiv:2611.36287} (November 2026).
+
+\bibitem{Seki2024}
+S. Seki,
+\textit{Regular primes, non-Wieferich primes, and finite multiple zeta values of level~\(N\)},
+Integers \textbf{24} (2024), Paper No.~A22, 14~pp.
+\href{https://arxiv.org/abs/2310.06809}{arXiv:2310.06809}.
+
+\bibitem{Tuma}
+O. Tuma,
+\textit{Quantitative Avoidance of Rational Values by Finite Zeta Residues. Pole cancellation, reflection and Schur complements in a determinant method},
+Zenodo preprint, November~28, 2026.
+\href{https://zenodo.org/records/24615455}{zenodo.org/records/24615455}.
+
+\bibitem{Williams}
+H. C. Williams,
+\textit{Some formulas concerning the fundamental unit of a real quadratic field},
+Discrete Math. \textbf{92} (1991), 431--440.
+\href{https://www.sciencedirect.com/science/article/pii/0012365X9190298G}{doi:10.1016/0012-365X(91)90298-G}.
+
+\end{thebibliography}
+
+\end{document}

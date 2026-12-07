@@ -1,0 +1,475 @@
+% !TeX program = pdflatex
+\documentclass[10pt]{amsproc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=0.95in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A positive density of non-Wall-Sun-Sun primes},
+ pdfsubject={A proof using binomial coefficients and harmonic sums},
+ pdfkeywords={Fibonacci quotient, Wall-Sun-Sun primes, harmonic sums, determinant method}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+\allowdisplaybreaks[2]
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\dd}{\mathrm d}
+\begin{document}
+\title[A positive density of non-Wall--Sun--Sun primes]
+ {A positive density of non-Wall--Sun--Sun primes}
+\subjclass[2020]{Primary 11B39, 11A07; Secondary 11N13}
+\keywords{Wall--Sun--Sun primes, Fibonacci quotient, interval harmonic sums,
+ binomial coefficients, finite multiple zeta values, determinant method}
+\begin{abstract}
+We prove that, for all sufficiently large $x$, at least
+$x/(50\log x)$ primes $p\le x$ with $p\equiv\pm1\pmod5$ satisfy
+$p^2\nmid F_{p-1}$. The proof uses three harmonic partial sums on the
+central fifths of the interval $(0,p)$. An elementary triangular-sum
+identity and summation by parts express their quadratic moments in terms
+of binomial coefficients with rational endpoints. The resulting integer
+determinant is too small to be divisible by the prime powers forced by
+its rank deficiencies. Apart from the prime number theorem for arithmetic
+progressions, the argument uses only algebra, finite sums, and elementary
+power-series estimates; no complex analysis is needed.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let $F_0=0$, $F_1=1$, and $F_{n+2}=F_{n+1}+F_n$. A prime $p>5$ is
+called a Wall--Sun--Sun prime if $p^2\mid F_{p-(5/p)}$, where $(5/p)$
+is the Legendre symbol.
+
+\begin{theorem}\label{thm:main}
+For all sufficiently large $x$,
+\[
+ \#\{p\le x:p\equiv\pm1\pmod5,\ p^2\nmid F_{p-1}\}
+ \ge \frac{x}{50\log x}.
+\]
+In particular, there are infinitely many non-Wall--Sun--Sun primes.
+For each prime counted here, $\ell_p(\varphi)\ne0$ in $\F_p$, where
+$\ell_p(X)=\sum_{k=1}^{p-1}X^k/k$ and $\varphi$ is either root of
+$X^2-X-1$ in $\F_p$.
+\end{theorem}
+
+The argument belongs to the determinant method of Matsusaka
+\cite{Matsusaka}, subsequently applied by Bachmann \cite{Bachmann}
+to non-Wieferich and non-Wolstenholme primes; see also \cite{Tuma}
+for quantitative refinements. Williams's congruence \cite{Williams}
+identifies the Fibonacci quotient with a level-$5$ interval harmonic
+sum (in the terminology of \cite{Seki}). Our starting point is that
+its vanishing forces not only three ordinary harmonic sums to vanish,
+but also all the mixed triangular sums between them. This permits a
+$4m\times4m$ matrix construction. The binomial identities underlying the
+construction and its denominator bound are given explicitly below.
+
+\section{Three harmonic sums and their mixed sums}
+Fix a prime $p=5M+\eta$ with $\eta\in\{1,-1\}$, and perform all
+calculations in this section in $\F_p$. Put
+\[
+ I_j=(jp/5,(j+1)p/5)\cap\Z,\qquad S_j=\sum_{k\in I_j}\frac1k,
+ \qquad S=S_1\quad(0\le j\le4).
+\]
+Reflection $k\mapsto p-k$ gives $S_2=0$, $S_3=-S$ and $S_4=-S_0$.
+Williams's congruence (also proved in the Appendix) is
+\begin{equation}\label{eq:williams}
+ S=\frac52\frac{F_{p-1}}p=-\ell_p(\varphi)\quad\text{in }\F_p.
+\end{equation}
+The quotient is an integer since $p\mid F_{p-1}$.
+
+Every pair $x,z\in I_1$ satisfies $x+z\in I_2\cup I_3$. Moreover,
+$x+z\in I_3$ if and only if $y=p-x-z\in I_1$. By symmetry in $x,y,z$,
+\[
+ 3\sum_{\substack{x,z\in I_1\\x+z\in I_3}}\frac1{xz}
+ =\sum_{\substack{x,y,z\in I_1\\x+y+z=p}}
+ \frac{x+y+z}{xyz}=0.
+\]
+Subtracting from the full square $I_1^2$, and using
+$1/(x(x+z))+1/(z(x+z))=1/(xz)$, we obtain
+\begin{equation}\label{eq:triangles}
+ \sum_{\substack{x,z\in I_1\\x+z\in I_3}}\frac1{xz}=0,\qquad
+ \sum_{\substack{x,z\in I_1\\x+z\in I_2}}\frac1{xz}=S^2,\qquad
+ \sum_{\substack{x,z\in I_1\\x+z\in I_2}}\frac1{x(x+z)}=\frac{S^2}{2}.
+\end{equation}
+
+Set $c=1/5$, $D=\{0,c,2c\}$, and
+\[
+ (L,U)=\begin{cases}(M,2M)&\text{if }\eta=1,\\
+ (3M-1,4M-1)&\text{if }\eta=-1.\end{cases}
+ \qquad h_d(n)=\sum_{L<k\le n}\frac1{k-d}\quad(d\in D).
+\]
+Here $L\le n\le U$ and $U-L=M$. As $c\equiv-\eta M\pmod p$,
+the three sets of denominators $\{k-d:L<k\le U\}$ are precisely
+$I_1,I_2,I_3$ in forward or reverse order. In particular they avoid zero.
+
+\begin{lemma}\label{lem:cross}
+If $S=0$, then for every $d\in D$ and every distinct $d,e\in D$,
+\begin{equation}\label{eq:boundary}
+ h_d(L)=h_d(U)=0,\qquad
+ \sum_{L<j<k\le U}\frac1{(j-d)(k-e)}=0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The endpoint assertion follows from $S_2=0$ and $S_3=-S$.
+For $1\le j\le M$ write $a_j=1/(L+j)$, $b_j=1/(L+j-c)$,
+$u_j=1/(L+j-2c)$. Reflection gives $u_j=-a_{M+1-j}$ and
+$b_j=-b_{M+1-j}$.
+If $\eta=1$, the substitution $x=M+j$, $x+z=2M+k$ in the
+last identity of \eqref{eq:triangles} gives $\sum_{j<k}a_jb_k=S^2/2$.
+If $\eta=-1$, take $x=2M-j$, $x+z=3M-k$ instead. The condition
+$z\in I_1=[M,2M-1]\cap\Z$ is $k\le j$, so
+$\sum_{k\le j}a_jb_k=S^2/2$. The full rectangle has sum $S_3S_2=0$,
+hence $\sum_{j<k}a_jb_k=-S^2/2$. In either case it vanishes when $S=0$.
+Reflection also gives $\sum_{j<k}b_ju_k=\sum_{j<k}a_jb_k$ and
+\[
+ \sum_{j<k}a_ju_k=-\sum_{j+r\le M}a_ja_r.
+\]
+For $\eta=1$, the latter triangle corresponds to $x+z\in I_2$
+under $x=M+j,z=M+r$; for $\eta=-1$, it corresponds to $x+z\in I_3$
+under $x=2M-j,z=2M-r$. Both sums vanish by \eqref{eq:triangles}.
+These are the three forward mixed sums. The reversed ones vanish too:
+the full rectangle is zero by the endpoint assertion, and its diagonal
+is $(h_e(U)-h_d(U))/(e-d)=0$ by partial fractions.
+\end{proof}
+
+\section{Summation by parts in binomial coordinates}
+For $i\ge0$, interpret $\binom Xi$ as a polynomial in $X$.
+For $Q(X)=\sum_i q_i\binom Xi\in\Q[X]$, define
+\[
+ B_Q(X)=\sum_i q_i\binom X{i+1},\qquad
+ A(Q)=B_Q(-2/5)-B_Q(-1/5).
+\]
+Thus $B_Q(X+1)-B_Q(X)=Q(X)$. For $d\in D=\{0,1/5,2/5\}\subset\Q$, express the same
+polynomial as $Q(X)=\sum_i b_i\binom{X-d}{i}$ and put
+\begin{equation}\label{eq:Qd}
+ Q_d(X)=\sum_i\frac{b_i}{i+1}\binom{X-d}{i}.
+\end{equation}
+The binomial identity $\binom{Y+1}{i+1}=(Y+1)\binom Yi/(i+1)$ gives
+\begin{equation}\label{eq:binom-primitive}
+ B_Q(X+1)-B_Q(d)=(X+1-d)Q_d(X).
+\end{equation}
+Define the following rational numbers, all linear in $Q$:
+\begin{equation}\label{eq:maps}
+ A_*(Q)=A(Q),\qquad A_d(Q)=-A(Q_d),\qquad
+ A_{de}(Q)=-A_e(Q_d(X-1))-A_d(Q_e).
+\end{equation}
+The symbol $*$ will denote the constant function $h_*(n)=1$; set
+$A_{**}=A$, $A_{*d}=A_{d*}=A_d$. There are no primes in these definitions.
+
+\begin{lemma}\label{lem:moment}
+Let $Q$ have degree at most $N$, with coefficients in the binomial
+basis integral at $p$ (that is, with denominators prime to $p$).
+If $p\equiv\pm1\pmod5$, $p>N+1$, and $S=0$, then all the expressions
+in \eqref{eq:maps} are integral at $p$, and
+\begin{equation}\label{eq:moment}
+ A_{ab}(Q)\equiv\eta\sum_{n=L}^{U-1}Q(n)h_a(n)h_b(n)\pmod p
+ \qquad(a,b\in\{*\}\cup D).
+\end{equation}
+\end{lemma}
+\begin{proof}
+All binomial polynomials used have degree at most $N+1<p$; their
+factorial denominators, and the factors $i+1$ in \eqref{eq:Qd},
+are units at $p$. Thus the indicated operations can be performed modulo $p$.
+All sums below run from $L$ to $U-1$. The binomial telescoping identity,
+together with $(L,U)\equiv(-1/5,-2/5)$ for $\eta=1$ and the reversed
+pair for $\eta=-1$, gives $A(Q)\equiv\eta\sum Q(n)$.
+Summation by parts and \eqref{eq:boundary} give
+\[
+ \sum Q(n)h_d(n)=-\sum\frac{B_Q(n+1)}{n+1-d}=-\sum Q_d(n),
+\]
+where we subtracted $B_Q(d)$ from the numerator using $h_d(U)=0$.
+For a product, use
+\[
+ h_d(n+1)h_e(n+1)-h_d(n)h_e(n)
+ =\frac{h_e(n+1)}{n+1-d}+\frac{h_d(n)}{n+1-e}.
+\]
+The two sums $T=\sum h_e(n+1)/(n+1-d)$ and
+$T'=\sum h_d(n)/(n+1-e)$ satisfy $T+T'=0$ by telescoping.
+If $d\ne e$, $T'=0$ by the mixed-sum identity in Lemma~\ref{lem:cross};
+if $d=e$, the two constants $B_Q(d)$ and $B_Q(e)$ coincide.
+In either case $B_Q(d)T+B_Q(e)T'=0$.
+Consequently summation by parts and \eqref{eq:binom-primitive} yield
+\[
+ \sum Q(n)h_d(n)h_e(n)
+ =-\sum Q_d(n)h_e(n+1)-\sum Q_e(n)h_d(n)
+ =-\sum Q_d(n-1)h_e(n)-\sum Q_e(n)h_d(n).
+\]
+The last equality uses $h_e(L)=h_e(U)=0$. Applying the formula for a
+single $h$ to both sums proves \eqref{eq:moment}, including the case $d=e$.
+\end{proof}
+
+\section{The determinant and its nonvanishing}
+For $m\ge1$ define a rational $4m\times4m$ matrix by
+\[
+ K_m=\left(A_{ab}\left(\binom Xi\binom Xj\right)\right)_{(i,a),(j,b)},
+ \qquad 0\le i,j<m,\quad a,b\in\{*\}\cup D.
+\]
+The product $\binom Xi\binom Xj$ has integer coefficients in the
+binomial basis: its $k$th coefficient is its $k$th forward difference
+at $0$. If $S=0$ and $p>2m$, Lemma~\ref{lem:moment} implies
+\begin{equation}\label{eq:gram}
+ K_m\equiv\eta V^{\mathsf T}V\pmod p,\qquad
+ V_{n,(i,a)}=\binom ni h_a(n)\quad(L\le n<U).
+\end{equation}
+There are $M=(p-\eta)/5$ rows in $V$, so the rank of $K_m$ modulo $p$
+is at most $M$.
+
+\begin{lemma}\label{lem:nonzero}
+If $p=20m+1$ is prime and $S=0$, then $\det K_m\ne0$.
+\end{lemma}
+\begin{proof}
+In this case $M=4m$, and $V$ is square. Suppose its columns are dependent.
+Then polynomials $q_*,q_d$ of degree less than $m$, not all zero, satisfy
+\[
+ q_*(n)+\sum_{d\in D}q_d(n)h_d(n)=0\qquad(L\le n<U).
+\]
+Write $\Delta f(n)=f(n+1)-f(n)$. For $i\ge1$, Pascal's identity and
+$\Delta h_d(n)=1/(n+1-d)$ give
+\[
+ \Delta\left(\binom{n-d}{i}h_d(n)\right)
+ =\binom{n-d}{i-1}\left(h_d(n)+\frac1i\right).
+\]
+Iterating, $\Delta^i(\binom{n-d}{i}h_d(n))=h_d(n)+\sum_{k=1}^i1/k$.
+Thus $\Delta^m$ sends these $m$ functions ($0\le i<m$) to
+$\Delta^{m-i}h_d$. For $1\le r\le m$, direct induction gives
+\[
+ \Delta^rh_d(n)=\frac{(-1)^{r-1}(r-1)!}{\prod_{j=1}^r(n+j-d)}.
+\]
+These $m$ rational functions span the same space as $1/(n+j-d)$,
+$1\le j\le m$: in partial fractions the coefficient at the new pole
+$d-r$ is nonzero. The $m$th difference of the alleged dependence
+therefore has the form
+\[
+ \sum_{d\in D}\sum_{j=1}^m\frac{u_{d,j}}{n+j-d}=0
+ \qquad(L\le n<L+3m).
+\]
+The $3m$ poles are distinct modulo $p$: equality would imply
+$5(j-j')=5(d-e)$ in $\F_p$, with the integer difference bounded in
+absolute value by $5(m-1)+2<p$. All denominators are nonzero at the
+indicated $3m$ distinct points since $L<n+j<U$ there.
+After clearing denominators the numerator has degree at most $3m-1$;
+its $3m$ roots force it to be zero. Partial fractions give $u_{d,j}=0$,
+so $q_d=0$ for each $d$. Then $q_*=0$ as well. This proves $V$ is
+invertible, and \eqref{eq:gram} gives $\det K_m\equiv(\det V)^2\ne0\pmod p$.
+\end{proof}
+
+\section{Clearing denominators}
+Put $D_s=\operatorname{lcm}(1,2,\ldots,s)$ and $w(*)=0$, $w(d)=1$ for
+$d\in D$. Let $N_m$ be the determinant after multiplying each row
+$(i,a)$ and each column $(i,a)$ of $K_m$ by
+\begin{equation}\label{eq:scale}
+ 5^{\lceil5(i+1)/4\rceil}D_{i+m}^{w(a)}.
+\end{equation}
+
+\begin{lemma}\label{lem:denom}
+$N_m$ is an integer. Whenever it is nonzero,
+\begin{equation}\label{eq:cost}
+ \log|N_m|=\log|\det K_m|+(5\log5+9)m^2+o(m^2).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $b\in\Z$ and $k\ge0$, the denominator of $\binom{b/5}{k}$ divides
+$5^{\lceil5k/4\rceil}$. Indeed, for each prime other than $5$, the
+progression $b,b-5,\ldots,b-5(k-1)$ contains at least as many multiples
+of each prime power as $1,\ldots,k$. At $5$ the exponent of the
+denominator is at most $k+\sum_{r\ge1}\lfloor k/5^r\rfloor\le5k/4$.
+More precisely, the $5$-adic valuation is at least $-5k/4$.
+
+In the binomial basis, a translation by a multiple of $1/5$ is given by
+\[
+ \binom{X+d}{i}=\sum_{k=0}^i\binom d{i-k}\binom Xk.
+\]
+Each decrease of degree from $i$ to $k$ thus costs at most $5(i-k)/4$
+in the exponent of $5$ in the denominator. The operation $Q\mapsto Q_d$
+in \eqref{eq:Qd} consists of two such basis changes and one division
+by an integer $i+1$. For degree at most $n$, the latter divides $D_{n+1}$.
+Finally $A(\binom Xk)=\binom{-2/5}{k+1}-\binom{-1/5}{k+1}$ costs at most
+$5(k+1)/4$. Along any term in a composition all degree losses telescope.
+Hence for $Q$ of degree at most $n$ with integral binomial coefficients,
+\[
+ 5^{\lceil5(n+1)/4\rceil}D_{n+1}^{w(a)+w(b)}A_{ab}(Q)\in\Z.
+\]
+For $Q=\binom Xi\binom Xj$ take $n=i+j$; then $n+1\le i+m,j+m$.
+The two factors in \eqref{eq:scale} clear the required denominators,
+proving integrality.
+The prime number theorem gives $\log D_s=s+o(s)$. Therefore the
+logarithm of the total scaling factor is
+\[
+ 8\log5\sum_{i=0}^{m-1}\left\lceil\frac{5(i+1)}4\right\rceil
+ +6\sum_{i=0}^{m-1}\log D_{i+m}
+ =(5\log5+9)m^2+o(m^2),
+\]
+which proves \eqref{eq:cost}.
+\end{proof}
+
+\section{An elementary power-series bound}
+\begin{lemma}\label{lem:small}
+As $m\to\infty$, whenever $\det K_m\ne0$,
+\[
+ \log|\det K_m|\le -4(\log2)m^2+O(m\log m).
+\]
+\end{lemma}
+\begin{proof}
+For a formal power series $f(t)=\sum_{n\ge0}a_nt^n$ write
+$\|f\|_4=\sum_{n\ge0}|a_n|4^n$ (possibly infinite). The product rule
+for series gives $\|fg\|_4\le\|f\|_4\|g\|_4$, and the coefficientwise
+operation $f\mapsto t^{-1}\int_0^t f(s)\,\dd s$ does not increase this sum.
+The integral here is just the formal rule $s^n\mapsto t^{n+1}/(n+1)$.
+
+The only reciprocal series we need is $t/(e^t-1)$. Factor
+\[
+ \frac{e^t-1}{t}=e^{t/2}(1+G(t)),\qquad
+ G(t)=\sum_{r\ge1}\frac{(t/2)^{2r}}{(2r+1)!}.
+\]
+The first term of $G(4)$ is $2/3$ and the ratio of consecutive terms
+is at most $1/5$. Hence $\|G\|_4=G(4)\le5/6<1$.
+The geometric series $\sum_{j\ge0}(-G)^j$ has finite norm, proving
+$\|t/(e^t-1)\|_4<\infty$.
+
+For any of our linear expressions $a(Q)$ let
+$f_a(t)=\sum_{n\ge0}a(X^n)t^n/n!$. The binomial telescoping identity
+(or taking the difference of $e^{tX}/(e^t-1)$) gives
+\[
+ f_A(t)=\frac{e^{-2t/5}-e^{-t/5}}{e^t-1}.
+\]
+Its numerator divided by $t$ has finite norm, so the reciprocal
+estimate gives $\|f_A\|_4<\infty$. From
+\eqref{eq:binom-primitive}, applied coefficientwise to $e^{tX}$,
+\[
+ (e^{tX})_d=\frac{e^{(X+1)t}-e^{dt}}{(X+1-d)(e^t-1)}
+ =\frac{e^{dt}}{e^t-1}\int_0^t e^{(X+1-d)s}\,\dd s.
+\]
+Thus if $f_a$ has finite norm, the generating series of $a(Q_d)$ is
+\[
+ e^{dt}\frac{t}{e^t-1}\,\frac1t\int_0^t e^{(1-d)s}f_a(s)\,\dd s,
+\]
+and it also has finite norm. Replacing $Q(X)$ by $Q(X-1)$ multiplies
+its series by $e^{-t}$. Equations \eqref{eq:maps} now give a common
+constant $C$ with $\|f_{A_{ab}}\|_4\le C$ for all $a,b$.
+
+Change the polynomial basis in each of the four blocks from
+$\binom Xi$ to $X^i/i!$. The change is triangular with diagonal entries
+$1$ and leaves the determinant unchanged. In the new basis the entries satisfy
+\[
+ \left|\frac{A_{ab}(X^{i+j})}{i!j!}\right|
+ \le C4^{-i-j}\binom{i+j}{i}\le C2^{-i-j}.
+\]
+Every term in the determinant expansion is bounded by
+$C^{4m}2^{-4m(m-1)}$. Multiplying by $(4m)!$ proves the assertion.
+\end{proof}
+
+\section{Counting prime divisors}
+Let $\mathcal E$ be the set of primes in Theorem~\ref{thm:main}, and
+$\theta_{\mathcal E}(x)=\sum_{p\le x,\,p\in\mathcal E}\log p$.
+By Lemmas~\ref{lem:denom} and \ref{lem:small}, for $N_m\ne0$,
+\begin{equation}\label{eq:upper}
+ \log|N_m|\le(9+5\log5-4\log2)m^2+o(m^2).
+\end{equation}
+For a prime $2m<p<20m$ with $p\equiv\pm1\pmod5$ and $p\notin\mathcal E$,
+$S=0$ by \eqref{eq:williams}. For $m\ge3$, all scaling factors
+in \eqref{eq:scale} are units at $p$. By \eqref{eq:gram} the resulting
+integer matrix has rank at most $M$ modulo $p$. An integer $n\times n$
+matrix of rank at most $r$ modulo $p$ has determinant divisible by
+$p^{n-r}$: use integer row operations (or lift a basis of the row
+relations over $\F_p$ by a matrix invertible modulo $p$).
+It follows that $v_p(N_m)\ge 4m-(p+1)/5$.
+
+The prime number theorem for arithmetic progressions \cite{Davenport}
+and partial summation give
+\begin{align*}
+ \sum_{\substack{2m<p<20m\\p\equiv\pm1\ (5)}}
+ \left(4m-\frac{p+1}{5}\right)\log p
+ &=\frac{m^2}{2}\int_2^{20}(4-t/5)\,\dd t+o(m^2)\\
+ &=\frac{81}{5}m^2+o(m^2).
+\end{align*}
+Subtracting the contribution of $\mathcal E$ and using the prime
+factorization of the nonzero integer $N_m$, we obtain
+\[
+ \log|N_m|\ge\frac{81}{5}m^2-\frac{18}{5}m\,\theta_{\mathcal E}(20m)+o(m^2).
+\]
+In conjunction with \eqref{eq:upper} this yields
+\[
+ \frac{18}{5}m\,\theta_{\mathcal E}(20m)
+ \ge\left(\frac{81}{5}-9-5\log5+4\log2+o(1)\right)m^2.
+\]
+The coefficient without $o(1)$ is greater than $9/5$ (for example,
+$\log5<13/8$ and $\log2>56/81$, by the exponential and logarithmic
+series). Consequently, for all sufficiently large $m$ with $N_m\ne0$,
+\begin{equation}\label{eq:theta}
+ \theta_{\mathcal E}(20m)\ge m/2.
+\end{equation}
+
+For sufficiently large $x$, consider primes $p\equiv1\pmod{20}$ in
+$(5x/6,x]$. If all belong to $\mathcal E$, the prime number theorem
+in this progression gives $\theta_{\mathcal E}(x)\ge x/48+o(x)$.
+Otherwise take one such prime $p=20m+1$ outside $\mathcal E$. Then
+Lemma~\ref{lem:nonzero} gives $N_m\ne0$; by \eqref{eq:theta},
+$\theta_{\mathcal E}(x)\ge m/2>x/48-1/40$.
+In either case $\theta_{\mathcal E}(x)\ge x/50$ for all sufficiently
+large $x$. Division by $\log x$ proves Theorem~\ref{thm:main}. The
+assertion about $\ell_p$ follows from \eqref{eq:williams}. \qed
+
+\appendix
+\section{The Fibonacci quotient congruence}
+For completeness we give a short proof of \eqref{eq:williams}.
+Let $\zeta$ be a primitive fifth root of unity and work in
+$R=\Z_{(p)}[\zeta]$, where $\Z_{(p)}$ denotes rational numbers with
+denominator prime to $p$. The elements $1,\zeta,\zeta^2,\zeta^3$ form
+a basis of $R$ over $\Z_{(p)}$, so reduction of rational integers into
+$R/pR$ is faithful. Put $\varphi=-\zeta^2-\zeta^3$, $\psi=1-\varphi$.
+They are the roots of $X^2-X-1$, and $\varphi\psi=-1$.
+Write $\sigma$ for substitution $\zeta\mapsto\zeta^p=\zeta^{\pm1}$;
+this fixes $\varphi,\psi$. For a unit $y$ in $R$ put
+$q(y)=(y^p/\sigma(y)-1)/p\pmod{pR}$. The binomial theorem gives
+$y^p\equiv\sigma(y)\pmod{pR}$, so $q$ is well-defined, satisfies
+$q(yz)=q(y)+q(z)$, and vanishes on $\pm\zeta^j$.
+The elements $1-\zeta^j$ for $1\le j\le4$ are units since their product
+is $5$; $\varphi-\psi$ is a unit since its square is $5$.
+
+The binomial theorem also gives
+$(1-X)^p\equiv1-X^p-p\ell_p(X)\pmod{p^2}$, hence
+$\ell_p(\zeta^a)/(1-\zeta^{ap})=-q(1-\zeta^a)$ modulo $pR$.
+Writing $5k=jp+r$ with $k\in I_j$ and $1\le r<p$ gives a bijection
+onto the residues $r\equiv-jp\pmod5$ and $1/k\equiv5/r$. Thus reflection
+of the $S_j$ yields
+\[
+ 5\ell_p(\zeta^a)=\sum_{j=0}^4\zeta^{-ajp}S_j
+ =(1-\zeta^{ap})(S_0+(1+\zeta^{ap}+\zeta^{-ap})S)
+ \quad\text{in }R/pR.
+\]
+Divide by $1-\zeta^{ap}$ and subtract the case $a=2$ from $a=1$.
+Using $1+\zeta=-\zeta^3\varphi$ gives
+\[
+ (\varphi-\psi)S=5(q(1-\zeta^2)-q(1-\zeta))=5q(\varphi).
+\]
+Since $q(\psi)=-q(\varphi)$, Binet's formula gives
+$p\mid F_{p-1}$ and
+\[
+ \frac{F_{p-1}}p=\frac{2q(\varphi)}{\varphi-\psi}=\frac25 S\pmod{pR}.
+\]
+Finally, the binomial congruence at $X=\varphi$ gives
+$\ell_p(\varphi)=(1-\varphi^p-\psi^p)/p=-(\varphi-\psi)q(\varphi)=-S$
+modulo $pR$. The same holds for $\psi$. As $p\equiv\pm1\pmod5$,
+$X^2-X-1$ splits over $\F_p$, and these identities hold for either root.
+
+\section*{AI disclosure}
+The original version was prepared with the assistance of Gemini 4 Neon,
+GPT-6.2 Sol, and Claude Opus 5.5. This revised proof was prepared with the
+assistance of ChatGPT (GPT-6.2).
+
+\begin{thebibliography}{9}
+\bibitem{Bachmann} H. Bachmann, \textit{There are infinitely many non-Wolstenholme and non-Wieferich primes}, preprint, version of December 6, 2026.
+\href{https://www.henrikbachmann.com/uploads/7/7/6/3/77634444/nonwolstenholmeprimes.pdf}{Author's webpage}.
+\bibitem{Davenport} H. Davenport, \textit{Multiplicative Number Theory}, 3rd ed., revised by H. L. Montgomery, Graduate Texts in Mathematics \textbf{74}, Springer, 2000.
+\bibitem{Matsusaka} T. Matsusaka, \textit{One of the numbers $Z_{\mathcal A}(3)$ and $Z_{\mathcal A}(5)$ is non-zero}, \href{https://arxiv.org/abs/2611.36287}{arXiv:2611.36287} (2026).
+\bibitem{Seki} S. Seki, \textit{Regular primes, non-Wieferich primes, and finite multiple zeta values of level $N$}, Integers \textbf{24} (2024), A22. \href{https://arxiv.org/abs/2310.06809}{arXiv:2310.06809}.
+\bibitem{Tuma} O. Tuma, \textit{Quantitative Avoidance of Rational Values by Finite Zeta Residues. Pole cancellation, reflection and Schur complements in a determinant method}, Zenodo preprint, November 28, 2026. \href{https://zenodo.org/records/24615455}{zenodo.org/records/24615455}.
+\bibitem{Williams} H. C. Williams, \textit{Some formulas concerning the fundamental unit of a real quadratic field}, Discrete Math. \textbf{92} (1991), 431--440. \href{https://doi.org/10.1016/0012-365X(91)90298-G}{doi:10.1016/0012-365X(91)90298-G}.
+\end{thebibliography}
+\end{document}

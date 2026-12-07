@@ -7,7 +7,7 @@
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={A positive density of non-Wall-Sun-Sun primes},
  pdfsubject={A proof using binomial coefficients and harmonic sums},
- pdfkeywords={Fibonacci quotient, Wall-Sun-Sun primes, harmonic sums, determinant method}}
+ pdfkeywords={Fibonacci quotient, Wall-Sun-Sun primes, harmonic sums, congruence counting}}
 \pdfinfoomitdate=1
 \pdftrailerid{}
 \pdfsuppressptexinfo=-1
@@ -19,25 +19,27 @@
 \newcommand{\Q}{\mathbb Q}
 \newcommand{\F}{\mathbb F}
 \newcommand{\wt}{\operatorname{wt}}
-\newcommand{\rank}{\operatorname{rank}}
 \newcommand{\dd}{\mathrm d}
 \begin{document}
 \title[A positive density of non-Wall--Sun--Sun primes]
  {A positive density of non-Wall--Sun--Sun primes}
 \subjclass[2020]{Primary 11B39, 11A07; Secondary 11N13}
 \keywords{Wall--Sun--Sun primes, Fibonacci quotient, interval harmonic sums,
- binomial coefficients, finite multiple zeta values, determinant method}
+ binomial coefficients, finite multiple zeta values, congruence counting}
 \begin{abstract}
 We prove that, for all sufficiently large $x$, at least
 $x/(50\log x)$ primes $p\le x$ with $p\equiv\pm1\pmod5$ satisfy
 $p^2\nmid F_{p-1}$. The proof uses three harmonic partial sums on the
 central fifths of the interval $(0,p)$. An elementary triangular-sum
 identity and summation by parts express their quadratic moments in terms
-of binomial coefficients with rational endpoints. The resulting integer
-determinant is too small to be divisible by the prime powers forced by
-its rank deficiencies. Apart from the prime number theorem for arithmetic
-progressions, the argument uses only algebra, finite sums, and elementary
-power-series estimates; no complex analysis is needed.
+of binomial coefficients with rational endpoints. The resulting rational moments define an integer-valued map whose
+possible residues at a Wall--Sun--Sun prime are determined by a short
+list of function values. Counting integer tuples in two triangular
+coordinate systems gives a contradiction if too many primes have this
+property. Apart from the prime number theorem for arithmetic
+progressions, the proof uses only finite sums, polynomial interpolation,
+the Chinese remainder theorem, and elementary power-series estimates.
+No determinants or complex analysis are needed.
 \end{abstract}
 \maketitle
 
@@ -58,16 +60,23 @@ $\ell_p(X)=\sum_{k=1}^{p-1}X^k/k$ and $\varphi$ is either root of
 $X^2-X-1$ in $\F_p$.
 \end{theorem}
 
-The argument belongs to the determinant method of Matsusaka
+The argument is inspired by the determinant method of Matsusaka
 \cite{Matsusaka}, subsequently applied by Bachmann \cite{Bachmann}
 to non-Wieferich and non-Wolstenholme primes; see also \cite{Tuma}
-for quantitative refinements. Williams's congruence \cite{Williams}
+for quantitative refinements. We replace the determinant and its
+divisibility estimates by a direct count of integer tuples and their
+residue classes. Williams's congruence \cite{Williams}
 identifies the Fibonacci quotient with a level-$5$ interval harmonic
-sum (in the terminology of \cite{Seki}). Our starting point is that
-its vanishing forces not only three ordinary harmonic sums to vanish,
-but also all the mixed triangular sums between them. This permits a
-$4m\times4m$ matrix construction. The binomial identities underlying the
-construction and its denominator bound are given explicitly below.
+sum (in the terminology of \cite{Seki}). Its vanishing forces not only
+three ordinary harmonic sums but also their mixed triangular sums to
+vanish. This yields a family of rational moments whose reductions are
+controlled by the values of short finite sums.
+
+The counting argument is stated separately so that its arithmetic
+content can be used with other families of rational moments. It is
+a reformulation of the common counting obstruction behind the
+determinant method, rather than a claim of an unrelated arithmetic
+mechanism.
 
 \section{Three harmonic sums and their mixed sums}
 Fix a prime $p=5M+\eta$ with $\eta\in\{1,-1\}$, and perform all
@@ -204,30 +213,30 @@ The last equality uses $h_e(L)=h_e(U)=0$. Applying the formula for a
 single $h$ to both sums proves \eqref{eq:moment}, including the case $d=e$.
 \end{proof}
 
-\section{The determinant and its nonvanishing}
-For $m\ge1$ define a rational $4m\times4m$ matrix by
+\section{Finite interpolation}
+Let $\mathcal I=\{(i,a):0\le i<m,\ a\in\{*\}\cup D\}$, ordered
+by increasing $i$, with any fixed order on $\{*\}\cup D$.
+A tuple $P=(P_a)_{a\in\{*\}\cup D}$ consists of four polynomials
+of degree less than $m$. For a prime as in Lemma~\ref{lem:moment},
+write
 \[
- K_m=\left(A_{ab}\left(\binom Xi\binom Xj\right)\right)_{(i,a),(j,b)},
- \qquad 0\le i,j<m,\quad a,b\in\{*\}\cup D.
+ E_p(P)(n)=P_*(n)+\sum_{d\in D}P_d(n)h_d(n)
+ \qquad(L\le n<U).
 \]
-The product $\binom Xi\binom Xj$ has integer coefficients in the
-binomial basis: its $k$th coefficient is its $k$th forward difference
-at $0$. If $S=0$ and $p>2m$, Lemma~\ref{lem:moment} implies
-\begin{equation}\label{eq:gram}
- K_m\equiv\eta V^{\mathsf T}V\pmod p,\qquad
- V_{n,(i,a)}=\binom ni h_a(n)\quad(L\le n<U).
-\end{equation}
-There are $M=(p-\eta)/5$ rows in $V$, so the rank of $K_m$ modulo $p$
-is at most $M$.
+The following fact uses only the degree bound for the numerator of
+a rational function.
 
-\begin{lemma}\label{lem:nonzero}
-If $p=20m+1$ is prime and $S=0$, then $\det K_m\ne0$.
+\begin{lemma}\label{lem:interp}
+If $p=20m+1$ is prime, every prescribed list of $4m$ values in
+$\F_p$ on $L\le n<U$ is attained by exactly one polynomial tuple
+$P$ over $\F_p$.
 \end{lemma}
 \begin{proof}
-In this case $M=4m$, and $V$ is square. Suppose its columns are dependent.
-Then polynomials $q_*,q_d$ of degree less than $m$, not all zero, satisfy
+Here $M=4m$. There are $p^{4m}$ polynomial tuples and $p^{4m}$
+lists of values. Thus it suffices to show that a tuple with all
+values zero is itself zero. Suppose
 \[
- q_*(n)+\sum_{d\in D}q_d(n)h_d(n)=0\qquad(L\le n<U).
+ P_*(n)+\sum_{d\in D}P_d(n)h_d(n)=0\qquad(L\le n<U).
 \]
 Write $\Delta f(n)=f(n+1)-f(n)$. For $i\ge1$, Pascal's identity and
 $\Delta h_d(n)=1/(n+1-d)$ give
@@ -255,22 +264,36 @@ absolute value by $5(m-1)+2<p$. All denominators are nonzero at the
 indicated $3m$ distinct points since $L<n+j<U$ there.
 After clearing denominators the numerator has degree at most $3m-1$;
 its $3m$ roots force it to be zero. Partial fractions give $u_{d,j}=0$,
-so $q_d=0$ for each $d$. Then $q_*=0$ as well. This proves $V$ is
-invertible, and \eqref{eq:gram} gives $\det K_m\equiv(\det V)^2\ne0\pmod p$.
+so $P_d=0$ for each $d$. Then $P_*=0$ as well. This proves uniqueness, and the equality of the two finite
+cardinalities proves existence.
 \end{proof}
 
-\section{Clearing denominators}
+\section{Rational moments and an integer-valued map}
+For polynomial tuples with rational coefficients put
+\[
+ \beta(P,Q)=\sum_{a,b\in\{*\}\cup D} A_{ab}(P_a Q_b).
+\]
+Let $e_{i,a}$ denote the tuple with $\binom Xi$ in component $a$
+and zero in every other component. By Lemma~\ref{lem:moment}, for
+$p>2m$ with $p\equiv\pm1\pmod5$ and $S=0$,
+\begin{equation}\label{eq:pairing}
+ \beta(P,Q)\equiv\eta\sum_{n=L}^{U-1}E_p(P)(n)E_p(Q)(n)\pmod p
+\end{equation}
+whenever the coefficients of $P,Q$ are integral at $p$ in the
+binomial basis. This is the only property of the moments that
+will be needed in the arithmetic counting argument.
+
 Put $D_s=\operatorname{lcm}(1,2,\ldots,s)$ and $w(*)=0$, $w(d)=1$ for
-$d\in D$. Let $N_m$ be the determinant after multiplying each row
-$(i,a)$ and each column $(i,a)$ of $K_m$ by
+$d\in D$. For $(i,a)\in\mathcal I$ set
 \begin{equation}\label{eq:scale}
- 5^{\lceil5(i+1)/4\rceil}D_{i+m}^{w(a)}.
+ s_{i,a}=5^{\lceil5(i+1)/4\rceil}D_{i+m}^{w(a)}.
 \end{equation}
 
 \begin{lemma}\label{lem:denom}
-$N_m$ is an integer. Whenever it is nonzero,
+All $\beta(s_{i,a}e_{i,a},s_{j,b}e_{j,b})$ are integers, and
 \begin{equation}\label{eq:cost}
- \log|N_m|=\log|\det K_m|+(5\log5+9)m^2+o(m^2).
+ 2\sum_{(i,a)\in\mathcal I}\log s_{i,a}
+ =(5\log5+9)m^2+o(m^2).
 \end{equation}
 \end{lemma}
 \begin{proof}
@@ -295,11 +318,13 @@ Hence for $Q$ of degree at most $n$ with integral binomial coefficients,
 \[
  5^{\lceil5(n+1)/4\rceil}D_{n+1}^{w(a)+w(b)}A_{ab}(Q)\in\Z.
 \]
-For $Q=\binom Xi\binom Xj$ take $n=i+j$; then $n+1\le i+m,j+m$.
+The product $\binom Xi\binom Xj$ has integer coefficients in the
+binomial basis: its $k$th coefficient is its $k$th forward difference
+at $0$. For this product take $n=i+j$; then $n+1\le i+m,j+m$.
 The two factors in \eqref{eq:scale} clear the required denominators,
 proving integrality.
-The prime number theorem gives $\log D_s=s+o(s)$. Therefore the
-logarithm of the total scaling factor is
+The prime number theorem gives $\log D_s=s+o(s)$. Therefore twice
+the sum of the logarithms of the scaling factors is
 \[
  8\log5\sum_{i=0}^{m-1}\left\lceil\frac{5(i+1)}4\right\rceil
  +6\sum_{i=0}^{m-1}\log D_{i+m}
@@ -308,11 +333,123 @@ logarithm of the total scaling factor is
 which proves \eqref{eq:cost}.
 \end{proof}
 
+For an integer tuple $x=(x_{j,b})_{(j,b)\in\mathcal I}$ set
+\[
+ Q_x=\sum_{(j,b)\in\mathcal I}x_{j,b}s_{j,b}e_{j,b},\qquad
+ T_m(x)=\bigl(\beta(s_{i,a}e_{i,a},Q_x)\bigr)_{(i,a)\in\mathcal I}.
+\]
+Lemma~\ref{lem:denom} ensures that the entries of $T_m(x)$ are
+integers.
+
+\begin{lemma}\label{lem:compression}
+If $p>2m$, $p>5$, $p\equiv\pm1\pmod5$ and $S=0$, then $T_m$
+takes at most $p^M$ different residue tuples modulo $p$.
+If in addition $p=20m+1$, then $T_m$ is injective on integer tuples.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:pairing} every output residue is determined by the
+$M$ values of $E_p(Q_x)(n)$, giving the first claim.
+
+Now take $p=20m+1$ and suppose $T_m(x)=0$ for some nonzero integer
+tuple $x$. By dividing out the largest common power of $p$ in
+its entries, we can assume some entry is not divisible by $p$.
+All $s_{i,a}$ are units at $p$, and the binomial polynomials of
+degrees less than $m$ are a basis over $\F_p$ (their leading
+coefficients are units). Hence the reduction of $Q_x$ is not
+the zero polynomial tuple. On the other hand, \eqref{eq:pairing}
+and the vanishing of $T_m(x)$ imply
+\[
+ \sum_{n=L}^{U-1} E_p(P)(n)E_p(Q_x)(n)=0
+\]
+for every polynomial tuple $P$ over $\F_p$. By
+Lemma~\ref{lem:interp}, choose the values of $E_p(P)$ to be $1$
+at any single point and $0$ at every other point. It follows
+that $E_p(Q_x)$ vanishes everywhere. The uniqueness part of
+Lemma~\ref{lem:interp} now contradicts the nonzero reduction
+of $Q_x$. Thus $T_m$ has no nonzero integer input with zero
+output, and its additivity gives injectivity.
+\end{proof}
+
+\section{An elementary counting principle}
+
+We give a counting inequality for rational bilinear forms, independent
+of the particular harmonic sums. Its proof uses two boxes of integer
+tuples, expressed in triangular coordinates, and the Chinese remainder
+theorem.
+
+\begin{lemma}[Congruence counting]\label{lem:count}
+Let $\beta$ be a rational bilinear form on two rational vector spaces
+with ordered bases $u_1,\ldots,u_N$ and $v_1,\ldots,v_N$.
+Suppose $d_i,e_j$ are positive integers with
+$\beta(d_i u_i,e_j v_j)\in\Z$ for all $i,j$. Suppose also that the map
+\[
+ x\in\Z^N\longmapsto
+ y=\left(\beta\left(d_i u_i,\sum_{j=1}^N x_j e_j v_j\right)
+ \right)_{i=1}^N
+\]
+is injective and, for each prime $p$ in a finite set $\mathcal P$,
+its output takes at most $p^{r_p}$ residue tuples modulo $p$.
+
+Suppose there are new bases
+\[
+ u_i'=u_i+\sum_{k<i}c_{ik}u_k,\qquad
+ v_j'=v_j+\sum_{k<j}f_{jk}v_k
+\]
+and positive real numbers $C,a_i,b_j$ such that
+$|\beta(u_i',v_j')|\le C a_i b_j$. Then
+\begin{equation}\label{eq:count}
+ \sum_{p\in\mathcal P}(N-r_p)\log p
+ \le N\log(NC)+\sum_{i=1}^N\log(d_i a_i)
+                 +\sum_{j=1}^N\log(e_j b_j).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $P_0=\prod_{p\in\mathcal P}p$. For $H>0$ choose integer
+inputs $x$ for which
+\[
+ \sum_j x_j e_j v_j=\sum_j z_j v_j',\qquad |z_j|\le H/b_j.
+\]
+Because the change of basis is triangular with diagonal $1$,
+once $x_{j+1},\ldots,x_N$ are chosen, the coordinate $z_j$ runs
+through an arithmetic progression of step $e_j$ as $x_j$ runs
+through the integers. Choosing in decreasing order of $j$ therefore
+gives at least
+\[
+ \prod_{j=1}^N\left(\frac{2H}{e_j b_j}-1\right)
+\]
+different inputs for all sufficiently large $H$.
+Their outputs are distinct by injectivity.
+
+Write $y_i'=\beta(u_i',\sum_j z_jv_j')$. Then
+$|y_i'|\le NCHa_i$ and
+\[
+ y_i'=\frac{y_i}{d_i}+\sum_{k<i}c_{ik}\frac{y_k}{d_k}.
+\]
+The Chinese remainder theorem implies that all output tuples
+belong to at most $\prod_{p\in\mathcal P}p^{r_p}$ residue tuples
+modulo $P_0$. Fix one such tuple. After choosing
+$y_1,\ldots,y_{i-1}$, the possible values of $y_i'$ run through
+a progression of step $P_0/d_i$, subject to the stated bound
+on $|y_i'|$. Thus within this residue tuple there are at most
+\[
+ \prod_{i=1}^N\left(\frac{2NCHa_i d_i}{P_0}+1\right)
+\]
+possible outputs. Comparing the two counts yields
+\[
+ \prod_j\left(\frac{2H}{e_j b_j}-1\right)
+ \le \left(\prod_{p\in\mathcal P}p^{r_p}\right)
+      \prod_i\left(\frac{2NCHa_i d_i}{P_0}+1\right).
+\]
+Divide by $(2H)^N$ and let $H\to\infty$ with all other
+parameters fixed. Taking logarithms proves \eqref{eq:count}.
+\end{proof}
+
 \section{An elementary power-series bound}
 \begin{lemma}\label{lem:small}
-As $m\to\infty$, whenever $\det K_m\ne0$,
+There is an absolute constant $C\ge1$ such that for every $i,j\ge0$
+and $a,b\in\{*\}\cup D$,
 \[
- \log|\det K_m|\le -4(\log2)m^2+O(m\log m).
+ \left|\frac{A_{ab}(X^{i+j})}{i!j!}\right|\le C2^{-i-j}.
 \]
 \end{lemma}
 \begin{proof}
@@ -353,32 +490,46 @@ and it also has finite norm. Replacing $Q(X)$ by $Q(X-1)$ multiplies
 its series by $e^{-t}$. Equations \eqref{eq:maps} now give a common
 constant $C$ with $\|f_{A_{ab}}\|_4\le C$ for all $a,b$.
 
-Change the polynomial basis in each of the four blocks from
-$\binom Xi$ to $X^i/i!$. The change is triangular with diagonal entries
-$1$ and leaves the determinant unchanged. In the new basis the entries satisfy
+The coefficient of $t^{i+j}$ in the generating series for
+$A_{ab}$ has absolute value at most $C4^{-i-j}$. Consequently,
 \[
  \left|\frac{A_{ab}(X^{i+j})}{i!j!}\right|
  \le C4^{-i-j}\binom{i+j}{i}\le C2^{-i-j}.
 \]
-Every term in the determinant expansion is bounded by
-$C^{4m}2^{-4m(m-1)}$. Multiplying by $(4m)!$ proves the assertion.
+This proves the lemma.
 \end{proof}
 
-\section{Counting prime divisors}
+\section{Counting the exceptional primes}
 Let $\mathcal E$ be the set of primes in Theorem~\ref{thm:main}, and
 $\theta_{\mathcal E}(x)=\sum_{p\le x,\,p\in\mathcal E}\log p$.
-By Lemmas~\ref{lem:denom} and \ref{lem:small}, for $N_m\ne0$,
-\begin{equation}\label{eq:upper}
- \log|N_m|\le(9+5\log5-4\log2)m^2+o(m^2).
-\end{equation}
-For a prime $2m<p<20m$ with $p\equiv\pm1\pmod5$ and $p\notin\mathcal E$,
-$S=0$ by \eqref{eq:williams}. For $m\ge3$, all scaling factors
-in \eqref{eq:scale} are units at $p$. By \eqref{eq:gram} the resulting
-integer matrix has rank at most $M$ modulo $p$. An integer $n\times n$
-matrix of rank at most $r$ modulo $p$ has determinant divisible by
-$p^{n-r}$: use integer row operations (or lift a basis of the row
-relations over $\F_p$ by a matrix invertible modulo $p$).
-It follows that $v_p(N_m)\ge 4m-(p+1)/5$.
+Fix $m\ge3$ for which $T_m$ is injective. Apply
+Lemma~\ref{lem:count} to the form $\beta$ with $N=4m$, both original
+bases equal to the ordered tuples $e_{i,a}$, and both sets of
+scaling factors equal to $s_{i,a}$. For the new bases use the
+tuples with $X^i/i!$ in component $a$ and zero in the other
+components. These changes are triangular with diagonal $1$,
+since $X^i/i!$ and $\binom Xi$ have the same leading coefficient.
+By Lemma~\ref{lem:small} we may take both sets of positive weights
+to be $2^{-i}$ for the index $(i,a)$.
+
+Choose the finite prime set
+\[
+ \mathcal P_m=\{p:2m<p<20m,\ p\equiv\pm1\pmod5,\ p\notin\mathcal E\}.
+\]
+At each such prime $S=0$ by \eqref{eq:williams}, and
+Lemma~\ref{lem:compression} gives $r_p=(p-\eta)/5\le(p+1)/5$.
+The counting inequality, together with \eqref{eq:cost}, now gives
+\begin{align}
+ \sum_{p\in\mathcal P_m}\left(4m-\frac{p+1}{5}\right)\log p
+ &\le 4m\log(4mC)
+     +2\sum_{(i,a)\in\mathcal I}(\log s_{i,a}-i\log2)
+       \notag\\
+ &=(9+5\log5-4\log2)m^2+o(m^2).
+ \label{eq:upper}
+\end{align}
+Here $2\sum_{(i,a)\in\mathcal I}i=4m(m-1)$.
+The preceding inequality replaces both the divisibility and the
+ordinary size estimate used in a determinant argument.
 
 The prime number theorem for arithmetic progressions \cite{Davenport}
 and partial summation give
@@ -388,19 +539,17 @@ and partial summation give
  &=\frac{m^2}{2}\int_2^{20}(4-t/5)\,\dd t+o(m^2)\\
  &=\frac{81}{5}m^2+o(m^2).
 \end{align*}
-Subtracting the contribution of $\mathcal E$ and using the prime
-factorization of the nonzero integer $N_m$, we obtain
-\[
- \log|N_m|\ge\frac{81}{5}m^2-\frac{18}{5}m\,\theta_{\mathcal E}(20m)+o(m^2).
-\]
-In conjunction with \eqref{eq:upper} this yields
+Removing the primes of $\mathcal E$ reduces the sum by at most
+$(18/5)m\,\theta_{\mathcal E}(20m)$. Combining this observation
+with \eqref{eq:upper} yields
 \[
  \frac{18}{5}m\,\theta_{\mathcal E}(20m)
  \ge\left(\frac{81}{5}-9-5\log5+4\log2+o(1)\right)m^2.
 \]
 The coefficient without $o(1)$ is greater than $9/5$ (for example,
 $\log5<13/8$ and $\log2>56/81$, by the exponential and logarithmic
-series). Consequently, for all sufficiently large $m$ with $N_m\ne0$,
+series). Consequently, for all sufficiently large $m$ with $T_m$
+injective,
 \begin{equation}\label{eq:theta}
  \theta_{\mathcal E}(20m)\ge m/2.
 \end{equation}
@@ -408,12 +557,13 @@ series). Consequently, for all sufficiently large $m$ with $N_m\ne0$,
 For sufficiently large $x$, consider primes $p\equiv1\pmod{20}$ in
 $(5x/6,x]$. If all belong to $\mathcal E$, the prime number theorem
 in this progression gives $\theta_{\mathcal E}(x)\ge x/48+o(x)$.
-Otherwise take one such prime $p=20m+1$ outside $\mathcal E$. Then
-Lemma~\ref{lem:nonzero} gives $N_m\ne0$; by \eqref{eq:theta},
+Otherwise take one such prime $p=20m+1$ outside $\mathcal E$.
+Then $S=0$, and Lemma~\ref{lem:compression} gives injectivity of $T_m$.
+By \eqref{eq:theta},
 $\theta_{\mathcal E}(x)\ge m/2>x/48-1/40$.
 In either case $\theta_{\mathcal E}(x)\ge x/50$ for all sufficiently
-large $x$. Division by $\log x$ proves Theorem~\ref{thm:main}. The
-assertion about $\ell_p$ follows from \eqref{eq:williams}. \qed
+large $x$. Division by $\log x$ proves Theorem~\ref{thm:main}.
+The assertion about $\ell_p$ follows from \eqref{eq:williams}. \qed
 
 \appendix
 \section{The Fibonacci quotient congruence}
@@ -460,8 +610,8 @@ $X^2-X-1$ splits over $\F_p$, and these identities hold for either root.
 
 \section*{AI disclosure}
 The original version was prepared with the assistance of Gemini 4 Neon,
-GPT-6.2 Sol, and Claude Opus 5.5. This revised proof was prepared with the
-assistance of ChatGPT (GPT-6.2).
+GPT-6.2 Sol, and Claude Opus 5.5. The binomial-coordinate revision and the subsequent determinant-free
+counting argument were prepared with the assistance of ChatGPT (GPT-6.2).
 
 \begin{thebibliography}{9}
 \bibitem{Bachmann} H. Bachmann, \textit{There are infinitely many non-Wolstenholme and non-Wieferich primes}, preprint, version of December 6, 2026.
